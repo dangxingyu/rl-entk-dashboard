@@ -593,7 +593,7 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 <button type="button" role="tab" id="tab-o1111" aria-controls="pane-o1111" aria-selected="false" data-tab="o1111"><span lang="zh">11-11 汇总</span><span lang="en">11-11 summary</span></button>
 </div>
 <div class="tabpane" id="pane-n1124" role="tabpanel" aria-labelledby="tab-n1124">
-<p class="statusline"><span class="chip s-interim"><span lang="zh">中期：NuminaMath 上的并行 RL 还在算</span><span lang="en">Interim: parallel RL on NuminaMath still running</span></span><span lang="zh">数字读到 12-01 19:00 PST</span><span lang="en">Numbers read 12-01 19:00 PST</span></p>
+<p class="statusline"><span class="chip s-interim"><span lang="zh">中期：NuminaMath 上的并行 RL 还在算</span><span lang="en">Interim: parallel RL on NuminaMath still running</span></span><span lang="zh">数字读到 12-01 19:25 PST</span><span lang="en">Numbers read 12-01 19:25 PST</span> · <a href="#c-plan"><span lang="zh">进行中和计划中的实验</span><span lang="en">ongoing and planned experiments</span></a></p>
 <div class="n-body">
 <section id="c-summary" aria-labelledby="c-summary-h">
 <h2 id="c-summary-h"><span lang="zh">11-24 – 12-01：RL update 的组合，和并行 RL</span><span lang="en">11-24 – 12-01: composing RL updates, and parallel RL</span></h2>
@@ -614,7 +614,7 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 <li><a href="#c3"><span lang="zh">机制：每个 update 只改变自己领域的文本；权重里 update 几乎正交，连两个 seed 之间也是。</span><span lang="en">Mechanism: each update changes its own domain's text; in weights updates are nearly orthogonal, even between seeds.</span></a><span class="chip s-strong"><span lang="zh">证据强</span><span lang="en">strong</span></span><span lang="zh">数学 update 在数学文本上是代码文本的 1.8–5.4 倍；两个 seed 的权重 cosine 0.05–0.28，函数 cosine 0.67–0.92。</span><span lang="en">Math updates move math text 1.8–5.4× more than code text; two seeds: weight cosine 0.05–0.28, function cosine 0.67–0.92.</span></li>
 <li><a href="#c4"><span lang="zh">并行 RL（KodCode）：update 300 时 4 个 worker 取平均和完整 batch 一样好，两种模型都是；合并放大时 real 坏得多。</span><span lang="en">Parallel RL on KodCode: at update 300 averaging 4 workers is as good as the full batch for both models; scaled-up merges break real far more.</span></a><span class="chip s-moderate"><span lang="zh">证据中等</span><span lang="en">moderate</span></span><span lang="zh">平均 real 68.5、linear 68.0；完整 batch real 70.4/67.8、linear 66.3/68.8；相加 real 37.0、linear 55.0。</span><span lang="en">Average: real 68.5, linear 68.0; full batch: real 70.4/67.8, linear 66.3/68.8; sum: real 37.0, linear 55.0.</span></li>
 <li><a href="#c5"><span lang="zh">两个 seed 的 update 取平均，不比任何一个差。</span><span lang="en">Averaging two seeds' updates is no worse than either.</span></a><span class="chip s-moderate"><span lang="zh">证据中等</span><span lang="en">moderate</span></span></li>
-<li><a href="#c6"><span lang="zh">缩放 update：real 在 <span class="tex" data-tex="\alpha">α</span> ≈ ¾–1 最好，linear 到 1.5 还在上升。</span><span lang="en">Scaling: real is best at <span class="tex" data-tex="\alpha">α</span> ≈ ¾–1, linear keeps rising to 1.5.</span></a><span class="chip s-moderate"><span lang="zh">证据中等</span><span lang="en">moderate</span></span></li>
+<li><a href="#c6"><span lang="zh">缩放 update：real 在 <span class="tex" data-tex="\alpha">α</span> ≈ ¾–1 最好，再放大就掉；linear 到 1.5 不掉。</span><span lang="en">Scaling: real is best at <span class="tex" data-tex="\alpha">α</span> ≈ ¾–1 and falls beyond; linear does not fall up to 1.5.</span></a><span class="chip s-moderate"><span lang="zh">证据中等</span><span lang="en">moderate</span></span></li>
 <li><a href="#c7"><span lang="zh">混合数据训练 t 步 ≈ 两个任务各训练 t/2 步再相加（一个 seed）。</span><span lang="en">Mixed-data training for t updates ≈ each task for t/2 updates, then added (one seed).</span></a><span class="chip s-weak"><span lang="zh">证据弱</span><span lang="en">weak</span></span><span lang="zh">update 500 时函数 cosine 0.87/0.83，两个 seed 之间 0.81；大小是 t/2 的和的 0.72–0.95。</span><span lang="en">Function cosine 0.87/0.83 at update 500 against 0.81 between seeds; size 0.72–0.95 of the t/2 sum.</span></li></ol></li>
 <li class="partli"><b><span lang="zh">第二部分：eNTK 有没有用？</span><span lang="en">Part 2. Is the eNTK useful?</span></b><ol start="8">
 <li><a href="#c8"><span lang="zh">RL 的 update 指向输出敏感的方向：同样大小的随机方向让函数变化小 200 倍以上。</span><span lang="en">RL updates point where the outputs are sensitive: a random direction of the same size moves the function over 200× less.</span></a><span class="chip s-strong"><span lang="zh">证据强</span><span lang="en">strong</span></span><span lang="zh"><span class="tex" data-tex="\lVert f \rVert">|f|</span> 差 184–306 倍，随机方向不改变准确率。</span><span lang="en">184–306× in <span class="tex" data-tex="\lVert f \rVert">|f|</span>; the random direction leaves accuracy at <span class="tex" data-tex="\theta _{0}">θ₀</span>.</span></li>
@@ -641,22 +641,6 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 <p lang="en"><b>Evaluation.</b> Quick sets: 128 problems × 4 answers per set at temperature 0.6; every point uses the same problems and sampling seeds, so differences are paired by problem, with an s.e. of about 2–3 points. Whole sets (C4): 500 problems × 4 answers, s.e. 1.0–1.6 points. The DAPO and Polaris quick sets are near the floor (3–15%) and carry little signal.</p>
 <p lang="en"><b>Takeoff.</b> The Base model starts with short answers and its accuracy barely moves for a while, then rises fast within a few dozen updates; that rise is the run's takeoff. Tasks take off at different times (GSM8K and NuminaMath before update 50, DAPO between 150 and 250).</p>
 </section>
-<section id="c-plan" aria-labelledby="c-plan-h">
-<h2 id="c-plan-h"><span lang="zh">进行中和计划中</span><span lang="en">Ongoing and planned</span></h2>
-<section class="finding plan" id="p1" aria-labelledby="p1-h">
-<div class="fhead"><span class="fn">P1</span><span class="chip s-interim"><span lang="zh">进行中</span><span lang="en">running</span></span></div>
-<h3 id="p1-h"><span lang="zh">数学任务上的并行 RL 和 KodCode 上一样：4 个 worker 的平均和完整 batch 一样好，real 和 linear 都是</span><span lang="en">Parallel RL on a math task behaves as on KodCode: the average of 4 workers is as good as the full batch, for real and for linear</span></h3>
-<p class="f-what" lang="zh"><b class="f-k">预测</b>update 300 时，两种模型的 w = ¼ 都在两个完整 batch seed 平均值的约 2 点以内；real 的 w = ¼ 不比 w = ½ 差。如果在各自更好的 w 下，linear 比完整 batch 少输 3 点以上，就推翻。</p>
-<p class="f-what" lang="en"><b class="f-k">Prediction</b>At update 300, w = ¼ is within about 2 points of the mean of the two full-batch seeds for both models, and for real w = ¼ is no worse than w = ½. Falsified if, at each model's better w, linear loses at least 3 points less to the full batch than real does.</p>
-<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>C4 在 KodCode 上得到这个结果，两种分法一致。NuminaMath 是没训练过的数学题集：在 Polaris easy 上训练 500 步，它从 25% 升到 36–41%（128 题），留有看出差距的空间。</p>
-<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>C4 found this on KodCode, with both ways of splitting agreeing. NuminaMath is a held-out math set: 500 updates of Polaris-easy training take it from 25% to 36–41% (128 problems), enough room to see a gap.</p>
-<p class="f-data" lang="zh"><b class="f-k">实验</b>Polaris easy，K = 4 个 worker 严格切分（seed 50–53），训练 300 步。合并 <span class="tex" data-tex="\theta _{0}">θ₀</span> + w Σ<sub>k</sub> <span class="tex" data-tex="\Delta">Δ</span><sub>k</sub> 和 π<sub>lin</sub>(w Σ<sub>k</sub> δ<sub>k</sub>)，w = ¼、½，加上两个完整 batch run（seed 0、1），在 NuminaMath 整套题（500 题 × 4 个回答）上读。</p>
-<p class="f-data" lang="en"><b class="f-k">Experiment</b>Polaris easy, K = 4 workers with an exact split (seeds 50–53), 300 updates. The merges <span class="tex" data-tex="\theta _{0}">θ₀</span> + w Σ<sub>k</sub> <span class="tex" data-tex="\Delta">Δ</span><sub>k</sub> and π<sub>lin</sub>(w Σ<sub>k</sub> δ<sub>k</sub>) at w = ¼ and ½, and the two full-batch runs (seeds 0, 1), read on the whole NuminaMath set (500 problems × 4 answers).</p>
-<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
-<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
-</section>
-</section>
-
 <section id="c-findings" aria-labelledby="c-findings-h">
 <h2 id="c-findings-h"><span lang="zh">结果</span><span lang="en">Results</span></h2>
 <h3 class="parthead"><span lang="zh">第一部分：RL 的 update 能像向量一样组合吗？</span><span lang="en">Part 1. Can RL updates be composed like vectors?</span></h3>
@@ -2909,240 +2893,240 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 </section>
 <section class="finding" id="c6" aria-labelledby="c6-h">
 <div class="fhead"><span class="fn">C6</span><span class="chip s-moderate"><span lang="zh">证据中等</span><span lang="en">moderate</span></span></div>
-<h3 id="c6-h"><span lang="zh">把 update 放大或缩小：real 在 <span class="tex" data-tex="\alpha">α</span> ≈ ¾–1 最好，再放大就掉；linear 到 <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span> 还在上升</span><span lang="en">Scaling an update: real is best at <span class="tex" data-tex="\alpha">α</span> ≈ ¾–1 and falls when scaled further; linear keeps rising to <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span></span></h3>
+<h3 id="c6-h"><span lang="zh">把 update 放大或缩小：real 在 <span class="tex" data-tex="\alpha">α</span> ≈ ¾–1 最好，再放大就掉；linear 放大到 <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span> 不掉</span><span lang="en">Scaling an update: real is best at <span class="tex" data-tex="\alpha">α</span> ≈ ¾–1 and falls when scaled further; linear does not fall up to <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span></span></h3>
 <p class="f-what" lang="zh"><b class="f-k">做法</b>把一个 update 乘上 <span class="tex" data-tex="\alpha">α</span>：real 是 <span class="tex" data-tex="\theta _{0} + \alpha \Delta">θ₀ + αΔ</span>，linear 是 π<sub>lin</sub>(<span class="tex" data-tex="\alpha">α</span>δ)，<span class="tex" data-tex="\alpha">α</span> 从 ¼ 到 2，在任务自己的题集上读。</p>
 <p class="f-what" lang="en"><b class="f-k">Setup</b>Multiply an update by <span class="tex" data-tex="\alpha">α</span>: <span class="tex" data-tex="\theta _{0} + \alpha \Delta">θ₀ + αΔ</span> for real, π<sub>lin</sub>(<span class="tex" data-tex="\alpha">α</span>δ) for linear, <span class="tex" data-tex="\alpha">α</span> from ¼ to 2, read on the task's own set.</p>
 <p class="f-data" lang="zh"><b class="f-k">结果</b>GSM8K real：<span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span> 时 71.9%，<span class="tex" data-tex="\alpha = 1">α = 1</span> 时 70.5%，<span class="tex" data-tex="\alpha = 2">α = 2</span> 时 65.8%；linear：<span class="tex" data-tex="\alpha = 1">α = 1</span> 时 67.6%，1.5 时 70.7%。NuminaMath real 也在 <span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span> 最高（43.8% 对 <span class="tex" data-tex="\alpha = 1">α = 1</span> 的 41.8%）。</p>
 <p class="f-data" lang="en"><b class="f-k">Result</b>GSM8K real: 71.9% at <span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span>, 70.5% at <span class="tex" data-tex="\alpha = 1">α = 1</span>, 65.8% at <span class="tex" data-tex="\alpha = 2">α = 2</span>; linear: 67.6% at <span class="tex" data-tex="\alpha = 1">α = 1</span> and 70.7% at 1.5. NuminaMath real also peaks at <span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span> (43.8% against 41.8% at <span class="tex" data-tex="\alpha = 1">α = 1</span>). </p>
-<figure class="fig" id="fig-alpha" aria-labelledby="figt-alpha"><div class="fig-head"><div class="fig-titles"><div class="fig-num"><span lang="zh">图 C6</span><span lang="en">Figure C6</span></div><h4 class="fig-title" id="figt-alpha"><span lang="zh">沿 update 的方向缩放</span><span lang="en">Scaling along the update</span></h4><p class="fig-q"><span lang="zh">update 的大小合适吗？</span><span lang="en">Is the update the right size?</span></p></div></div><div class="fig-chart n24-chart"><div lang="zh"><svg class="n-svg" viewBox="0 0 1312 210" role="img" aria-label="alpha scan" preserveAspectRatio="xMidYMid meet"><line x1="8" x2="30" y1="12" y2="12" stroke="var(--c-real)" stroke-width="2"/><circle cx="19" cy="12" r="4" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"/><text x="36" y="16" font-size="11" fill="var(--ink-2)" font-family="var(--sans)">real</text>
+<figure class="fig" id="fig-alpha" aria-labelledby="figt-alpha"><div class="fig-head"><div class="fig-titles"><div class="fig-num"><span lang="zh">图 C6</span><span lang="en">Figure C6</span></div><h4 class="fig-title" id="figt-alpha"><span lang="zh">沿 update 的方向缩放</span><span lang="en">Scaling along the update</span></h4><p class="fig-q"><span lang="zh">update 的大小合适吗？</span><span lang="en">Is the update the right size?</span></p></div></div><div class="fig-chart n24-chart"><div lang="zh"><svg class="n-svg" viewBox="0 0 922 280" role="img" aria-label="alpha scan" preserveAspectRatio="xMidYMid meet"><line x1="8" x2="30" y1="12" y2="12" stroke="var(--c-real)" stroke-width="2"/><circle cx="19" cy="12" r="4" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"/><text x="36" y="16" font-size="11" fill="var(--ink-2)" font-family="var(--sans)">real</text>
 <line x1="80.8" x2="102.8" y1="12" y2="12" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3"/><rect x="87.8" y="8" width="8" height="8" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"/><text x="108.8" y="16" font-size="11" fill="var(--ink-2)" font-family="var(--sans)">linear</text>
-<line x1="52" x2="202" y1="166.0" y2="166.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="46" y="169.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">40</text>
-<line x1="52" x2="202" y1="131.7" y2="131.7" stroke="var(--grid)" stroke-width="1"/>
-<text x="46" y="135.2" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">50</text>
-<line x1="52" x2="202" y1="97.4" y2="97.4" stroke="var(--grid)" stroke-width="1"/>
-<text x="46" y="100.9" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">60</text>
-<line x1="52" x2="202" y1="63.1" y2="63.1" stroke="var(--grid)" stroke-width="1"/>
-<text x="46" y="66.6" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">70</text>
-<line x1="52.0" x2="52.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="52.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0</text>
-<line x1="89.5" x2="89.5" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="89.5" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0.5</text>
-<line x1="127.0" x2="127.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="127.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1</text>
-<line x1="164.5" x2="164.5" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="164.5" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1.5</text>
-<line x1="202.0" x2="202.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="202.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">2</text>
-<line x1="52" x2="202" y1="166" y2="166" stroke="var(--axis)"/>
+<line x1="52" x2="282" y1="236.0" y2="236.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="46" y="239.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">40</text>
+<line x1="52" x2="282" y1="181.7" y2="181.7" stroke="var(--grid)" stroke-width="1"/>
+<text x="46" y="185.2" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">50</text>
+<line x1="52" x2="282" y1="127.4" y2="127.4" stroke="var(--grid)" stroke-width="1"/>
+<text x="46" y="130.9" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">60</text>
+<line x1="52" x2="282" y1="73.1" y2="73.1" stroke="var(--grid)" stroke-width="1"/>
+<text x="46" y="76.6" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">70</text>
+<line x1="52.0" x2="52.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="52.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0</text>
+<line x1="109.5" x2="109.5" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="109.5" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0.5</text>
+<line x1="167.0" x2="167.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="167.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1</text>
+<line x1="224.5" x2="224.5" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="224.5" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1.5</text>
+<line x1="282.0" x2="282.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="282.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">2</text>
+<line x1="52" x2="282" y1="236" y2="236" stroke="var(--axis)"/>
 <text x="52" y="38" font-size="12" font-weight="600" fill="var(--ink-2)" font-family="var(--sans)">GSM8K</text>
-<foreignObject x="-83.0" y="185.0" width="420" height="20.9" pointer-events="none"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.0px;color:var(--ink-3);text-align:center;"><span class="tex" data-tex="\alpha">α</span></div></foreignObject>
-<text transform="translate(14,106.0) rotate(-90)" text-anchor="middle" font-size="11" fill="var(--ink-3)" font-family="var(--sans)">准确率 (%)</text>
-<line x1="127.0" x2="127.0" y1="46" y2="166" stroke="var(--ink-4)" stroke-dasharray="2 3"/>
-<path d="M52.0,152.6 L70.8,100.9 L89.5,69.3 L108.2,56.6 L127.0,61.4 L164.5,67.9 L202.0,77.5" fill="none" stroke="var(--c-real)" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="52.0" cy="152.6" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0 → 43.9</title></circle>
-<circle cx="70.8" cy="100.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.25 → 59.0</title></circle>
-<circle cx="89.5" cy="69.3" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.5 → 68.2</title></circle>
-<circle cx="108.2" cy="56.6" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.75 → 71.9</title></circle>
-<circle cx="127.0" cy="61.4" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1 → 70.5</title></circle>
-<circle cx="164.5" cy="67.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1.5 → 68.6</title></circle>
-<circle cx="202.0" cy="77.5" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 2 → 65.8</title></circle>
-<path d="M52.0,152.6 L70.8,86.8 L89.5,76.9 L108.2,74.1 L127.0,71.4 L164.5,60.7 L202.0,67.9" fill="none" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<rect x="48.0" y="148.6" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0 → 43.9</title></rect>
-<rect x="66.7" y="82.8" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.25 → 63.1</title></rect>
-<rect x="85.5" y="72.8" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.5 → 66.0</title></rect>
-<rect x="104.2" y="70.1" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.75 → 66.8</title></rect>
-<rect x="123.0" y="67.3" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1 → 67.6</title></rect>
-<rect x="160.4" y="56.7" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1.5 → 70.7</title></rect>
-<rect x="197.9" y="63.9" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 2 → 68.6</title></rect>
-<line x1="262" x2="412" y1="166.0" y2="166.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="256" y="169.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">25</text>
-<line x1="262" x2="412" y1="136.0" y2="136.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="256" y="139.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">30</text>
-<line x1="262" x2="412" y1="106.0" y2="106.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="256" y="109.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">35</text>
-<line x1="262" x2="412" y1="76.0" y2="76.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="256" y="79.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">40</text>
-<line x1="262" x2="412" y1="46.0" y2="46.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="256" y="49.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">45</text>
-<line x1="262.0" x2="262.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="262.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0</text>
-<line x1="299.5" x2="299.5" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="299.5" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0.5</text>
-<line x1="337.0" x2="337.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="337.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1</text>
-<line x1="374.5" x2="374.5" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="374.5" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1.5</text>
-<line x1="412.0" x2="412.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="412.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">2</text>
-<line x1="262" x2="412" y1="166" y2="166" stroke="var(--axis)"/>
-<text x="262" y="38" font-size="12" font-weight="600" fill="var(--ink-2)" font-family="var(--sans)">NuminaMath</text>
-<line x1="337.0" x2="337.0" y1="46" y2="166" stroke="var(--ink-4)" stroke-dasharray="2 3"/>
-<path d="M262.0,164.8 L280.8,113.2 L299.5,86.2 L318.2,53.2 L337.0,65.2 L374.5,68.8" fill="none" stroke="var(--c-real)" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="262.0" cy="164.8" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0 → 25.2</title></circle>
-<circle cx="280.8" cy="113.2" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.25 → 33.8</title></circle>
-<circle cx="299.5" cy="86.2" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.5 → 38.3</title></circle>
-<circle cx="318.2" cy="53.2" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.75 → 43.8</title></circle>
-<circle cx="337.0" cy="65.2" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1 → 41.8</title></circle>
-<circle cx="374.5" cy="68.8" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1.5 → 41.2</title></circle>
-<path d="M262.0,164.8 L280.8,103.6 L299.5,53.2" fill="none" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<rect x="257.9" y="160.8" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0 → 25.2</title></rect>
-<rect x="276.7" y="99.6" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.25 → 35.4</title></rect>
-<rect x="295.4" y="49.2" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.5 → 43.8</title></rect>
-<line x1="1102" x2="1252" y1="152.7" y2="152.7" stroke="var(--grid)" stroke-width="1"/>
-<text x="1096" y="156.2" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">30</text>
-<line x1="1102" x2="1252" y1="126.0" y2="126.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="1096" y="129.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">40</text>
-<line x1="1102" x2="1252" y1="99.3" y2="99.3" stroke="var(--grid)" stroke-width="1"/>
-<text x="1096" y="102.8" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">50</text>
-<line x1="1102" x2="1252" y1="72.7" y2="72.7" stroke="var(--grid)" stroke-width="1"/>
-<text x="1096" y="76.2" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">60</text>
-<line x1="1102" x2="1252" y1="46.0" y2="46.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="1096" y="49.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">70</text>
-<line x1="1102.0" x2="1102.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="1102.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0</text>
-<line x1="1139.5" x2="1139.5" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="1139.5" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0.5</text>
-<line x1="1177.0" x2="1177.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="1177.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1</text>
-<line x1="1214.5" x2="1214.5" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="1214.5" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1.5</text>
-<line x1="1252.0" x2="1252.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="1252.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">2</text>
-<line x1="1102" x2="1252" y1="166" y2="166" stroke="var(--axis)"/>
-<text x="1102" y="38" font-size="12" font-weight="600" fill="var(--ink-2)" font-family="var(--sans)">KodCode</text>
-<line x1="1177.0" x2="1177.0" y1="46" y2="166" stroke="var(--ink-4)" stroke-dasharray="2 3"/>
-<path d="M1102.0,157.2 L1120.8,93.7 L1139.5,60.4 L1158.2,49.7 L1177.0,48.9 L1214.5,56.7 L1252.0,78.0" fill="none" stroke="var(--c-real)" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="1102.0" cy="157.2" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0 → 28.3</title></circle>
-<circle cx="1120.8" cy="93.7" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.25 → 52.1</title></circle>
-<circle cx="1139.5" cy="60.4" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.5 → 64.6</title></circle>
-<circle cx="1158.2" cy="49.7" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.75 → 68.6</title></circle>
-<circle cx="1177.0" cy="48.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1 → 68.9</title></circle>
-<circle cx="1214.5" cy="56.7" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1.5 → 66.0</title></circle>
-<circle cx="1252.0" cy="78.0" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 2 → 58.0</title></circle>
-<path d="M1102.0,157.2 L1120.8,91.1 L1139.5,73.2 L1158.2,64.9 L1177.0,62.3 L1214.5,55.6 L1252.0,55.6" fill="none" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<rect x="1098.0" y="153.1" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0 → 28.3</title></rect>
-<rect x="1116.7" y="87.0" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.25 → 53.1</title></rect>
-<rect x="1135.5" y="69.2" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.5 → 59.8</title></rect>
-<rect x="1154.2" y="60.9" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.75 → 62.9</title></rect>
-<rect x="1173.0" y="58.2" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1 → 63.9</title></rect>
-<rect x="1210.5" y="51.5" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1.5 → 66.4</title></rect>
-<rect x="1248.0" y="51.5" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 2 → 66.4</title></rect></svg></div><div lang="en"><svg class="n-svg" viewBox="0 0 1312 210" role="img" aria-label="alpha scan" preserveAspectRatio="xMidYMid meet"><line x1="8" x2="30" y1="12" y2="12" stroke="var(--c-real)" stroke-width="2"/><circle cx="19" cy="12" r="4" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"/><text x="36" y="16" font-size="11" fill="var(--ink-2)" font-family="var(--sans)">real</text>
+<foreignObject x="-43.0" y="255.0" width="420" height="20.9" pointer-events="none"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.0px;color:var(--ink-3);text-align:center;"><span class="tex" data-tex="\alpha">α</span></div></foreignObject>
+<text transform="translate(14,141.0) rotate(-90)" text-anchor="middle" font-size="11" fill="var(--ink-3)" font-family="var(--sans)">准确率 (%)</text>
+<line x1="167.0" x2="167.0" y1="46" y2="236" stroke="var(--ink-4)" stroke-dasharray="2 3"/>
+<path d="M52.0,214.8 L80.8,132.9 L109.5,82.9 L138.2,62.8 L167.0,70.4 L224.5,80.7 L282.0,95.9" fill="none" stroke="var(--c-real)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="52.0" cy="214.8" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0 → 43.9</title></circle>
+<circle cx="80.8" cy="132.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.25 → 59.0</title></circle>
+<circle cx="109.5" cy="82.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.5 → 68.2</title></circle>
+<circle cx="138.2" cy="62.8" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.75 → 71.9</title></circle>
+<circle cx="167.0" cy="70.4" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1 → 70.5</title></circle>
+<circle cx="224.5" cy="80.7" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1.5 → 68.6</title></circle>
+<circle cx="282.0" cy="95.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 2 → 65.8</title></circle>
+<path d="M52.0,214.8 L80.8,110.6 L109.5,94.9 L138.2,90.5 L167.0,86.2 L224.5,69.3 L282.0,80.7" fill="none" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<rect x="48.0" y="210.8" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0 → 43.9</title></rect>
+<rect x="76.7" y="106.5" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.25 → 63.1</title></rect>
+<rect x="105.5" y="90.8" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.5 → 66.0</title></rect>
+<rect x="134.2" y="86.5" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.75 → 66.8</title></rect>
+<rect x="162.9" y="82.1" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1 → 67.6</title></rect>
+<rect x="220.4" y="65.3" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1.5 → 70.7</title></rect>
+<rect x="277.9" y="76.7" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 2 → 68.6</title></rect>
+<line x1="342" x2="572" y1="236.0" y2="236.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="336" y="239.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">25</text>
+<line x1="342" x2="572" y1="188.5" y2="188.5" stroke="var(--grid)" stroke-width="1"/>
+<text x="336" y="192.0" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">30</text>
+<line x1="342" x2="572" y1="141.0" y2="141.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="336" y="144.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">35</text>
+<line x1="342" x2="572" y1="93.5" y2="93.5" stroke="var(--grid)" stroke-width="1"/>
+<text x="336" y="97.0" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">40</text>
+<line x1="342" x2="572" y1="46.0" y2="46.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="336" y="49.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">45</text>
+<line x1="342.0" x2="342.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="342.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0</text>
+<line x1="399.5" x2="399.5" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="399.5" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0.5</text>
+<line x1="457.0" x2="457.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="457.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1</text>
+<line x1="514.5" x2="514.5" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="514.5" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1.5</text>
+<line x1="572.0" x2="572.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="572.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">2</text>
+<line x1="342" x2="572" y1="236" y2="236" stroke="var(--axis)"/>
+<text x="342" y="38" font-size="12" font-weight="600" fill="var(--ink-2)" font-family="var(--sans)">NuminaMath</text>
+<line x1="457.0" x2="457.0" y1="46" y2="236" stroke="var(--ink-4)" stroke-dasharray="2 3"/>
+<path d="M342.0,234.1 L370.8,152.4 L399.5,109.7 L428.2,57.4 L457.0,76.4 L514.5,82.1" fill="none" stroke="var(--c-real)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="342.0" cy="234.1" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0 → 25.2</title></circle>
+<circle cx="370.8" cy="152.4" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.25 → 33.8</title></circle>
+<circle cx="399.5" cy="109.7" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.5 → 38.3</title></circle>
+<circle cx="428.2" cy="57.4" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.75 → 43.8</title></circle>
+<circle cx="457.0" cy="76.4" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1 → 41.8</title></circle>
+<circle cx="514.5" cy="82.1" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1.5 → 41.2</title></circle>
+<path d="M342.0,234.1 L370.8,137.2 L399.5,57.4" fill="none" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<rect x="337.9" y="230.0" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0 → 25.2</title></rect>
+<rect x="366.7" y="133.2" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.25 → 35.4</title></rect>
+<rect x="395.4" y="53.4" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.5 → 43.8</title></rect>
+<line x1="632" x2="862" y1="214.9" y2="214.9" stroke="var(--grid)" stroke-width="1"/>
+<text x="626" y="218.4" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">30</text>
+<line x1="632" x2="862" y1="172.7" y2="172.7" stroke="var(--grid)" stroke-width="1"/>
+<text x="626" y="176.2" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">40</text>
+<line x1="632" x2="862" y1="130.4" y2="130.4" stroke="var(--grid)" stroke-width="1"/>
+<text x="626" y="133.9" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">50</text>
+<line x1="632" x2="862" y1="88.2" y2="88.2" stroke="var(--grid)" stroke-width="1"/>
+<text x="626" y="91.7" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">60</text>
+<line x1="632" x2="862" y1="46.0" y2="46.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="626" y="49.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">70</text>
+<line x1="632.0" x2="632.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="632.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0</text>
+<line x1="689.5" x2="689.5" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="689.5" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0.5</text>
+<line x1="747.0" x2="747.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="747.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1</text>
+<line x1="804.5" x2="804.5" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="804.5" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1.5</text>
+<line x1="862.0" x2="862.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="862.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">2</text>
+<line x1="632" x2="862" y1="236" y2="236" stroke="var(--axis)"/>
+<text x="632" y="38" font-size="12" font-weight="600" fill="var(--ink-2)" font-family="var(--sans)">KodCode</text>
+<line x1="747.0" x2="747.0" y1="46" y2="236" stroke="var(--ink-4)" stroke-dasharray="2 3"/>
+<path d="M632.0,222.1 L660.8,121.6 L689.5,68.8 L718.2,51.9 L747.0,50.6 L804.5,62.9 L862.0,96.7" fill="none" stroke="var(--c-real)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="632.0" cy="222.1" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0 → 28.3</title></circle>
+<circle cx="660.8" cy="121.6" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.25 → 52.1</title></circle>
+<circle cx="689.5" cy="68.8" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.5 → 64.6</title></circle>
+<circle cx="718.2" cy="51.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.75 → 68.6</title></circle>
+<circle cx="747.0" cy="50.6" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1 → 68.9</title></circle>
+<circle cx="804.5" cy="62.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1.5 → 66.0</title></circle>
+<circle cx="862.0" cy="96.7" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 2 → 58.0</title></circle>
+<path d="M632.0,222.1 L660.8,117.4 L689.5,89.1 L718.2,76.0 L747.0,71.8 L804.5,61.2 L862.0,61.2" fill="none" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<rect x="628.0" y="218.0" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0 → 28.3</title></rect>
+<rect x="656.7" y="113.3" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.25 → 53.1</title></rect>
+<rect x="685.5" y="85.0" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.5 → 59.8</title></rect>
+<rect x="714.2" y="71.9" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.75 → 62.9</title></rect>
+<rect x="743.0" y="67.7" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1 → 63.9</title></rect>
+<rect x="800.5" y="57.1" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1.5 → 66.4</title></rect>
+<rect x="858.0" y="57.1" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 2 → 66.4</title></rect></svg></div><div lang="en"><svg class="n-svg" viewBox="0 0 922 280" role="img" aria-label="alpha scan" preserveAspectRatio="xMidYMid meet"><line x1="8" x2="30" y1="12" y2="12" stroke="var(--c-real)" stroke-width="2"/><circle cx="19" cy="12" r="4" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"/><text x="36" y="16" font-size="11" fill="var(--ink-2)" font-family="var(--sans)">real</text>
 <line x1="80.8" x2="102.8" y1="12" y2="12" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3"/><rect x="87.8" y="8" width="8" height="8" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"/><text x="108.8" y="16" font-size="11" fill="var(--ink-2)" font-family="var(--sans)">linear</text>
-<line x1="52" x2="202" y1="166.0" y2="166.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="46" y="169.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">40</text>
-<line x1="52" x2="202" y1="131.7" y2="131.7" stroke="var(--grid)" stroke-width="1"/>
-<text x="46" y="135.2" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">50</text>
-<line x1="52" x2="202" y1="97.4" y2="97.4" stroke="var(--grid)" stroke-width="1"/>
-<text x="46" y="100.9" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">60</text>
-<line x1="52" x2="202" y1="63.1" y2="63.1" stroke="var(--grid)" stroke-width="1"/>
-<text x="46" y="66.6" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">70</text>
-<line x1="52.0" x2="52.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="52.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0</text>
-<line x1="89.5" x2="89.5" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="89.5" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0.5</text>
-<line x1="127.0" x2="127.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="127.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1</text>
-<line x1="164.5" x2="164.5" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="164.5" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1.5</text>
-<line x1="202.0" x2="202.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="202.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">2</text>
-<line x1="52" x2="202" y1="166" y2="166" stroke="var(--axis)"/>
+<line x1="52" x2="282" y1="236.0" y2="236.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="46" y="239.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">40</text>
+<line x1="52" x2="282" y1="181.7" y2="181.7" stroke="var(--grid)" stroke-width="1"/>
+<text x="46" y="185.2" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">50</text>
+<line x1="52" x2="282" y1="127.4" y2="127.4" stroke="var(--grid)" stroke-width="1"/>
+<text x="46" y="130.9" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">60</text>
+<line x1="52" x2="282" y1="73.1" y2="73.1" stroke="var(--grid)" stroke-width="1"/>
+<text x="46" y="76.6" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">70</text>
+<line x1="52.0" x2="52.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="52.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0</text>
+<line x1="109.5" x2="109.5" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="109.5" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0.5</text>
+<line x1="167.0" x2="167.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="167.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1</text>
+<line x1="224.5" x2="224.5" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="224.5" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1.5</text>
+<line x1="282.0" x2="282.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="282.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">2</text>
+<line x1="52" x2="282" y1="236" y2="236" stroke="var(--axis)"/>
 <text x="52" y="38" font-size="12" font-weight="600" fill="var(--ink-2)" font-family="var(--sans)">GSM8K</text>
-<foreignObject x="-83.0" y="185.0" width="420" height="20.9" pointer-events="none"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.0px;color:var(--ink-3);text-align:center;"><span class="tex" data-tex="\alpha">α</span></div></foreignObject>
-<text transform="translate(14,106.0) rotate(-90)" text-anchor="middle" font-size="11" fill="var(--ink-3)" font-family="var(--sans)">accuracy (%)</text>
-<line x1="127.0" x2="127.0" y1="46" y2="166" stroke="var(--ink-4)" stroke-dasharray="2 3"/>
-<path d="M52.0,152.6 L70.8,100.9 L89.5,69.3 L108.2,56.6 L127.0,61.4 L164.5,67.9 L202.0,77.5" fill="none" stroke="var(--c-real)" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="52.0" cy="152.6" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0 → 43.9</title></circle>
-<circle cx="70.8" cy="100.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.25 → 59.0</title></circle>
-<circle cx="89.5" cy="69.3" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.5 → 68.2</title></circle>
-<circle cx="108.2" cy="56.6" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.75 → 71.9</title></circle>
-<circle cx="127.0" cy="61.4" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1 → 70.5</title></circle>
-<circle cx="164.5" cy="67.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1.5 → 68.6</title></circle>
-<circle cx="202.0" cy="77.5" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 2 → 65.8</title></circle>
-<path d="M52.0,152.6 L70.8,86.8 L89.5,76.9 L108.2,74.1 L127.0,71.4 L164.5,60.7 L202.0,67.9" fill="none" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<rect x="48.0" y="148.6" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0 → 43.9</title></rect>
-<rect x="66.7" y="82.8" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.25 → 63.1</title></rect>
-<rect x="85.5" y="72.8" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.5 → 66.0</title></rect>
-<rect x="104.2" y="70.1" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.75 → 66.8</title></rect>
-<rect x="123.0" y="67.3" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1 → 67.6</title></rect>
-<rect x="160.4" y="56.7" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1.5 → 70.7</title></rect>
-<rect x="197.9" y="63.9" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 2 → 68.6</title></rect>
-<line x1="262" x2="412" y1="166.0" y2="166.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="256" y="169.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">25</text>
-<line x1="262" x2="412" y1="136.0" y2="136.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="256" y="139.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">30</text>
-<line x1="262" x2="412" y1="106.0" y2="106.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="256" y="109.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">35</text>
-<line x1="262" x2="412" y1="76.0" y2="76.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="256" y="79.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">40</text>
-<line x1="262" x2="412" y1="46.0" y2="46.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="256" y="49.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">45</text>
-<line x1="262.0" x2="262.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="262.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0</text>
-<line x1="299.5" x2="299.5" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="299.5" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0.5</text>
-<line x1="337.0" x2="337.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="337.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1</text>
-<line x1="374.5" x2="374.5" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="374.5" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1.5</text>
-<line x1="412.0" x2="412.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="412.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">2</text>
-<line x1="262" x2="412" y1="166" y2="166" stroke="var(--axis)"/>
-<text x="262" y="38" font-size="12" font-weight="600" fill="var(--ink-2)" font-family="var(--sans)">NuminaMath</text>
-<line x1="337.0" x2="337.0" y1="46" y2="166" stroke="var(--ink-4)" stroke-dasharray="2 3"/>
-<path d="M262.0,164.8 L280.8,113.2 L299.5,86.2 L318.2,53.2 L337.0,65.2 L374.5,68.8" fill="none" stroke="var(--c-real)" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="262.0" cy="164.8" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0 → 25.2</title></circle>
-<circle cx="280.8" cy="113.2" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.25 → 33.8</title></circle>
-<circle cx="299.5" cy="86.2" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.5 → 38.3</title></circle>
-<circle cx="318.2" cy="53.2" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.75 → 43.8</title></circle>
-<circle cx="337.0" cy="65.2" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1 → 41.8</title></circle>
-<circle cx="374.5" cy="68.8" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1.5 → 41.2</title></circle>
-<path d="M262.0,164.8 L280.8,103.6 L299.5,53.2" fill="none" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<rect x="257.9" y="160.8" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0 → 25.2</title></rect>
-<rect x="276.7" y="99.6" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.25 → 35.4</title></rect>
-<rect x="295.4" y="49.2" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.5 → 43.8</title></rect>
-<line x1="1102" x2="1252" y1="152.7" y2="152.7" stroke="var(--grid)" stroke-width="1"/>
-<text x="1096" y="156.2" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">30</text>
-<line x1="1102" x2="1252" y1="126.0" y2="126.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="1096" y="129.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">40</text>
-<line x1="1102" x2="1252" y1="99.3" y2="99.3" stroke="var(--grid)" stroke-width="1"/>
-<text x="1096" y="102.8" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">50</text>
-<line x1="1102" x2="1252" y1="72.7" y2="72.7" stroke="var(--grid)" stroke-width="1"/>
-<text x="1096" y="76.2" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">60</text>
-<line x1="1102" x2="1252" y1="46.0" y2="46.0" stroke="var(--grid)" stroke-width="1"/>
-<text x="1096" y="49.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">70</text>
-<line x1="1102.0" x2="1102.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="1102.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0</text>
-<line x1="1139.5" x2="1139.5" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="1139.5" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0.5</text>
-<line x1="1177.0" x2="1177.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="1177.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1</text>
-<line x1="1214.5" x2="1214.5" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="1214.5" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1.5</text>
-<line x1="1252.0" x2="1252.0" y1="166" y2="170" stroke="var(--axis)"/>
-<text x="1252.0" y="182" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">2</text>
-<line x1="1102" x2="1252" y1="166" y2="166" stroke="var(--axis)"/>
-<text x="1102" y="38" font-size="12" font-weight="600" fill="var(--ink-2)" font-family="var(--sans)">KodCode</text>
-<line x1="1177.0" x2="1177.0" y1="46" y2="166" stroke="var(--ink-4)" stroke-dasharray="2 3"/>
-<path d="M1102.0,157.2 L1120.8,93.7 L1139.5,60.4 L1158.2,49.7 L1177.0,48.9 L1214.5,56.7 L1252.0,78.0" fill="none" stroke="var(--c-real)" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="1102.0" cy="157.2" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0 → 28.3</title></circle>
-<circle cx="1120.8" cy="93.7" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.25 → 52.1</title></circle>
-<circle cx="1139.5" cy="60.4" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.5 → 64.6</title></circle>
-<circle cx="1158.2" cy="49.7" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.75 → 68.6</title></circle>
-<circle cx="1177.0" cy="48.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1 → 68.9</title></circle>
-<circle cx="1214.5" cy="56.7" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1.5 → 66.0</title></circle>
-<circle cx="1252.0" cy="78.0" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 2 → 58.0</title></circle>
-<path d="M1102.0,157.2 L1120.8,91.1 L1139.5,73.2 L1158.2,64.9 L1177.0,62.3 L1214.5,55.6 L1252.0,55.6" fill="none" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
-<rect x="1098.0" y="153.1" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0 → 28.3</title></rect>
-<rect x="1116.7" y="87.0" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.25 → 53.1</title></rect>
-<rect x="1135.5" y="69.2" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.5 → 59.8</title></rect>
-<rect x="1154.2" y="60.9" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.75 → 62.9</title></rect>
-<rect x="1173.0" y="58.2" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1 → 63.9</title></rect>
-<rect x="1210.5" y="51.5" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1.5 → 66.4</title></rect>
-<rect x="1248.0" y="51.5" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 2 → 66.4</title></rect></svg></div></div><figcaption class="fig-cap"><p lang="zh"><span class="tex" data-tex="\alpha = 0">α = 0</span> 是 <span class="tex" data-tex="\theta _{0}">θ₀</span>；seed 0。</p><p lang="en"><span class="tex" data-tex="\alpha = 0">α = 0</span> is <span class="tex" data-tex="\theta _{0}">θ₀</span>; seed 0.</p></figcaption></figure>
-<p class="f-bound" lang="zh"><b class="f-k">边界</b>相邻 <span class="tex" data-tex="\alpha">α</span> 的差大多在 1–2 个 s.e. 内，结论靠的是几个任务一致的形状，只用了 seed 0。KodCode 整套题（update 300）上同样的形状也出现：real 在 <span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span> 到 1.25 持平，1.5 起下降；linear 从 <span class="tex" data-tex="\alpha = 1">α = 1</span> 的 66.3 升到 1.5 的 68.2，但 66.3 是 linear 较低的那个 seed（seed 1 是 68.8），seed 1 的 <span class="tex" data-tex="\alpha">α</span> 曲线在算。linear 的 run 在 update 500 还在上升（11-18 的 N2），<span class="tex" data-tex="\alpha">α</span> &gt; 1 的提升可能只说明它还没训练完。</p>
-<p class="f-bound" lang="en"><b class="f-k">Limits</b>Most differences between neighbouring <span class="tex" data-tex="\alpha">α</span> are within 1–2 s.e.; the claim rests on the same shape across tasks, seed 0 only. The whole KodCode set at update 300 shows the same shape: real is flat from <span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span> to 1.25 and falls from 1.5; linear rises from 66.3 at <span class="tex" data-tex="\alpha = 1">α = 1</span> to 68.2 at 1.5, but 66.3 is linear's lower seed (seed 1: 68.8); seed 1's <span class="tex" data-tex="\alpha">α</span> curve is running. The linear runs were still improving at update 500 (N2 of 11-18), so the gain at <span class="tex" data-tex="\alpha">α</span> &gt; 1 may only mean they are not done.</p>
+<foreignObject x="-43.0" y="255.0" width="420" height="20.9" pointer-events="none"><div xmlns="http://www.w3.org/1999/xhtml" class="svgm" style="font-size:11.0px;color:var(--ink-3);text-align:center;"><span class="tex" data-tex="\alpha">α</span></div></foreignObject>
+<text transform="translate(14,141.0) rotate(-90)" text-anchor="middle" font-size="11" fill="var(--ink-3)" font-family="var(--sans)">accuracy (%)</text>
+<line x1="167.0" x2="167.0" y1="46" y2="236" stroke="var(--ink-4)" stroke-dasharray="2 3"/>
+<path d="M52.0,214.8 L80.8,132.9 L109.5,82.9 L138.2,62.8 L167.0,70.4 L224.5,80.7 L282.0,95.9" fill="none" stroke="var(--c-real)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="52.0" cy="214.8" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0 → 43.9</title></circle>
+<circle cx="80.8" cy="132.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.25 → 59.0</title></circle>
+<circle cx="109.5" cy="82.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.5 → 68.2</title></circle>
+<circle cx="138.2" cy="62.8" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.75 → 71.9</title></circle>
+<circle cx="167.0" cy="70.4" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1 → 70.5</title></circle>
+<circle cx="224.5" cy="80.7" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1.5 → 68.6</title></circle>
+<circle cx="282.0" cy="95.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 2 → 65.8</title></circle>
+<path d="M52.0,214.8 L80.8,110.6 L109.5,94.9 L138.2,90.5 L167.0,86.2 L224.5,69.3 L282.0,80.7" fill="none" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<rect x="48.0" y="210.8" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0 → 43.9</title></rect>
+<rect x="76.7" y="106.5" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.25 → 63.1</title></rect>
+<rect x="105.5" y="90.8" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.5 → 66.0</title></rect>
+<rect x="134.2" y="86.5" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.75 → 66.8</title></rect>
+<rect x="162.9" y="82.1" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1 → 67.6</title></rect>
+<rect x="220.4" y="65.3" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1.5 → 70.7</title></rect>
+<rect x="277.9" y="76.7" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 2 → 68.6</title></rect>
+<line x1="342" x2="572" y1="236.0" y2="236.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="336" y="239.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">25</text>
+<line x1="342" x2="572" y1="188.5" y2="188.5" stroke="var(--grid)" stroke-width="1"/>
+<text x="336" y="192.0" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">30</text>
+<line x1="342" x2="572" y1="141.0" y2="141.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="336" y="144.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">35</text>
+<line x1="342" x2="572" y1="93.5" y2="93.5" stroke="var(--grid)" stroke-width="1"/>
+<text x="336" y="97.0" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">40</text>
+<line x1="342" x2="572" y1="46.0" y2="46.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="336" y="49.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">45</text>
+<line x1="342.0" x2="342.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="342.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0</text>
+<line x1="399.5" x2="399.5" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="399.5" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0.5</text>
+<line x1="457.0" x2="457.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="457.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1</text>
+<line x1="514.5" x2="514.5" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="514.5" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1.5</text>
+<line x1="572.0" x2="572.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="572.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">2</text>
+<line x1="342" x2="572" y1="236" y2="236" stroke="var(--axis)"/>
+<text x="342" y="38" font-size="12" font-weight="600" fill="var(--ink-2)" font-family="var(--sans)">NuminaMath</text>
+<line x1="457.0" x2="457.0" y1="46" y2="236" stroke="var(--ink-4)" stroke-dasharray="2 3"/>
+<path d="M342.0,234.1 L370.8,152.4 L399.5,109.7 L428.2,57.4 L457.0,76.4 L514.5,82.1" fill="none" stroke="var(--c-real)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="342.0" cy="234.1" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0 → 25.2</title></circle>
+<circle cx="370.8" cy="152.4" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.25 → 33.8</title></circle>
+<circle cx="399.5" cy="109.7" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.5 → 38.3</title></circle>
+<circle cx="428.2" cy="57.4" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.75 → 43.8</title></circle>
+<circle cx="457.0" cy="76.4" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1 → 41.8</title></circle>
+<circle cx="514.5" cy="82.1" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1.5 → 41.2</title></circle>
+<path d="M342.0,234.1 L370.8,137.2 L399.5,57.4" fill="none" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<rect x="337.9" y="230.0" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0 → 25.2</title></rect>
+<rect x="366.7" y="133.2" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.25 → 35.4</title></rect>
+<rect x="395.4" y="53.4" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.5 → 43.8</title></rect>
+<line x1="632" x2="862" y1="214.9" y2="214.9" stroke="var(--grid)" stroke-width="1"/>
+<text x="626" y="218.4" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">30</text>
+<line x1="632" x2="862" y1="172.7" y2="172.7" stroke="var(--grid)" stroke-width="1"/>
+<text x="626" y="176.2" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">40</text>
+<line x1="632" x2="862" y1="130.4" y2="130.4" stroke="var(--grid)" stroke-width="1"/>
+<text x="626" y="133.9" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">50</text>
+<line x1="632" x2="862" y1="88.2" y2="88.2" stroke="var(--grid)" stroke-width="1"/>
+<text x="626" y="91.7" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">60</text>
+<line x1="632" x2="862" y1="46.0" y2="46.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="626" y="49.5" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">70</text>
+<line x1="632.0" x2="632.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="632.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0</text>
+<line x1="689.5" x2="689.5" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="689.5" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">0.5</text>
+<line x1="747.0" x2="747.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="747.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1</text>
+<line x1="804.5" x2="804.5" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="804.5" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">1.5</text>
+<line x1="862.0" x2="862.0" y1="236" y2="240" stroke="var(--axis)"/>
+<text x="862.0" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--sans)">2</text>
+<line x1="632" x2="862" y1="236" y2="236" stroke="var(--axis)"/>
+<text x="632" y="38" font-size="12" font-weight="600" fill="var(--ink-2)" font-family="var(--sans)">KodCode</text>
+<line x1="747.0" x2="747.0" y1="46" y2="236" stroke="var(--ink-4)" stroke-dasharray="2 3"/>
+<path d="M632.0,222.1 L660.8,121.6 L689.5,68.8 L718.2,51.9 L747.0,50.6 L804.5,62.9 L862.0,96.7" fill="none" stroke="var(--c-real)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="632.0" cy="222.1" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0 → 28.3</title></circle>
+<circle cx="660.8" cy="121.6" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.25 → 52.1</title></circle>
+<circle cx="689.5" cy="68.8" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.5 → 64.6</title></circle>
+<circle cx="718.2" cy="51.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 0.75 → 68.6</title></circle>
+<circle cx="747.0" cy="50.6" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1 → 68.9</title></circle>
+<circle cx="804.5" cy="62.9" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 1.5 → 66.0</title></circle>
+<circle cx="862.0" cy="96.7" r="4.5" fill="var(--c-real)" stroke="var(--c-real)" stroke-width="1.6"><title>real: 2 → 58.0</title></circle>
+<path d="M632.0,222.1 L660.8,117.4 L689.5,89.1 L718.2,76.0 L747.0,71.8 L804.5,61.2 L862.0,61.2" fill="none" stroke="var(--c-linear)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<rect x="628.0" y="218.0" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0 → 28.3</title></rect>
+<rect x="656.7" y="113.3" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.25 → 53.1</title></rect>
+<rect x="685.5" y="85.0" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.5 → 59.8</title></rect>
+<rect x="714.2" y="71.9" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 0.75 → 62.9</title></rect>
+<rect x="743.0" y="67.7" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1 → 63.9</title></rect>
+<rect x="800.5" y="57.1" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 1.5 → 66.4</title></rect>
+<rect x="858.0" y="57.1" width="8.1" height="8.1" fill="var(--surface)" stroke="var(--c-linear)" stroke-width="1.6"><title>linear: 2 → 66.4</title></rect></svg></div></div><figcaption class="fig-cap"><p lang="zh"><span class="tex" data-tex="\alpha = 0">α = 0</span> 是 <span class="tex" data-tex="\theta _{0}">θ₀</span>；seed 0。</p><p lang="en"><span class="tex" data-tex="\alpha = 0">α = 0</span> is <span class="tex" data-tex="\theta _{0}">θ₀</span>; seed 0.</p></figcaption></figure>
+<p class="f-bound" lang="zh"><b class="f-k">边界</b>相邻 <span class="tex" data-tex="\alpha">α</span> 的差大多在 1–2 个 s.e. 内，结论靠的是几个任务一致的形状，只用了 seed 0。KodCode 整套题（update 300）上两个 seed 都量了：real 在 <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span> 时掉 2–3 点（seed 0：70.4 到 67.8；seed 1：67.8 到 65.0）；linear 的 seed 0 从 66.3 升到 68.2，seed 1 持平（68.8 到 68.6）。所以“linear 放大后还会升”只在训练得少的 seed 上出现，稳妥的说法是 linear 放大不掉。linear 的 run 在 update 500 还在上升（11-18 的 N2），<span class="tex" data-tex="\alpha">α</span> &gt; 1 的提升可能只说明它还没训练完。</p>
+<p class="f-bound" lang="en"><b class="f-k">Limits</b>Most differences between neighbouring <span class="tex" data-tex="\alpha">α</span> are within 1–2 s.e.; the claim rests on the same shape across tasks, seed 0 only. On the whole KodCode set at update 300 both seeds were measured: real loses 2–3 points at <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span> (seed 0: 70.4 to 67.8; seed 1: 67.8 to 65.0); linear seed 0 rises from 66.3 to 68.2 while seed 1 is flat (68.8 to 68.6). So linear rising past <span class="tex" data-tex="\alpha = 1">α = 1</span> shows up only on the less-trained seed; what holds is that linear does not fall. The linear runs were still improving at update 500 (N2 of 11-18), so the gain at <span class="tex" data-tex="\alpha">α</span> &gt; 1 may only mean they are not done.</p>
 </section>
 <section class="finding" id="c7" aria-labelledby="c7-h">
 <div class="fhead"><span class="fn">C7</span><span class="chip s-weak"><span lang="zh">证据弱</span><span lang="en">weak</span></span></div>
@@ -3742,8 +3726,8 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 <line x1="798" x2="948" y1="134.0" y2="134.0" stroke="var(--ink-2)" stroke-dasharray="4 3"/></svg></div></div><figcaption class="fig-cap"><p lang="zh">虚线是 <span class="tex" data-tex="\theta _{0}">θ₀</span>。</p><p lang="en">Dashed line: <span class="tex" data-tex="\theta _{0}">θ₀</span>.</p></figcaption></figure>
 <p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>一步梯度是各样本梯度的组合，落在 eNTK 大特征值的方向上（Adam 会按坐标重新缩放，但上面的测量说明 update 仍落在那里）；随机方向几乎都落在 eNTK 接近零的方向上。所以 eNTK 指对了哪些方向重要（C9），它算不准的是网络沿这些方向走多远（C10）。</p>
 <p class="f-thought" lang="en"><b class="f-k">Earlier results</b>A gradient step is a combination of per-example gradients and lies along the eNTK's large eigenvalues (Adam rescales coordinates, yet the measurement above shows the update still lands there), while a random direction lies almost entirely where the eNTK is near zero. So the eNTK gets right which directions matter (C9); what it gets wrong is how far the network moves along them (C10).</p>
-<p class="f-bound" lang="zh"><b class="f-k">边界</b>每个 update 只试了一个随机方向（另一个随机种子给出同样的 <span class="tex" data-tex="\lVert f \rVert">|f|</span>）。图里还有两个 seed 之差 <span class="tex" data-tex="\Delta _{0} - \Delta _{1}">Δ₀ − Δ₁</span>：<span class="tex" data-tex="\theta _{0} + \Delta _{0} - \Delta _{1}">θ₀ + Δ₀ − Δ₁</span> 在 5 个例子里 3 个回到 <span class="tex" data-tex="\theta _{0}">θ₀</span> 附近；例外的两个（GSM8K real、KodCode linear）原因不明，这一部分还不确定。</p>
-<p class="f-bound" lang="en"><b class="f-k">Limits</b>One random direction per update (a second random seed gives the same <span class="tex" data-tex="\lVert f \rVert">|f|</span>). The figure also shows the seed difference <span class="tex" data-tex="\Delta _{0} - \Delta _{1}">Δ₀ − Δ₁</span>: <span class="tex" data-tex="\theta _{0} + \Delta _{0} - \Delta _{1}">θ₀ + Δ₀ − Δ₁</span> returns to about <span class="tex" data-tex="\theta _{0}">θ₀</span> in 3 of 5 cases; the two exceptions (GSM8K real, KodCode linear) are unexplained, so this part is not settled.</p>
+<p class="f-bound" lang="zh"><b class="f-k">边界</b>每个 update 只试了一个随机方向（另一个随机种子给出同样的 <span class="tex" data-tex="\lVert f \rVert">|f|</span>）。图里还有两个 seed 之差 <span class="tex" data-tex="\Delta _{0} - \Delta _{1}">Δ₀ − Δ₁</span>：<span class="tex" data-tex="\theta _{0} + \Delta _{0} - \Delta _{1}">θ₀ + Δ₀ − Δ₁</span> 在 5 个例子里 3 个回到 <span class="tex" data-tex="\theta _{0}">θ₀</span> 附近；例外的两个（GSM8K real、KodCode linear）正是 <span class="tex" data-tex="\Delta _{0} - \Delta _{1}">Δ₀ − Δ₁</span> 仍然指向两个 seed 共同方向的情况：f(<span class="tex" data-tex="\Delta _{0} - \Delta _{1}">Δ₀ − Δ₁</span>) 在两个 seed 平均的 f 上的投影是后者长度的 0.38 和 0.90，其余三个是 0.03–0.19。这是在 5 个例子上事后看到的描述，还不确定。</p>
+<p class="f-bound" lang="en"><b class="f-k">Limits</b>One random direction per update (a second random seed gives the same <span class="tex" data-tex="\lVert f \rVert">|f|</span>). The figure also shows the seed difference <span class="tex" data-tex="\Delta _{0} - \Delta _{1}">Δ₀ − Δ₁</span>: <span class="tex" data-tex="\theta _{0} + \Delta _{0} - \Delta _{1}">θ₀ + Δ₀ − Δ₁</span> returns to about <span class="tex" data-tex="\theta _{0}">θ₀</span> in 3 of 5 cases; the two exceptions (GSM8K real, KodCode linear) are the cases where <span class="tex" data-tex="\Delta _{0} - \Delta _{1}">Δ₀ − Δ₁</span> still points along the seeds' shared direction: the projection of f(<span class="tex" data-tex="\Delta _{0} - \Delta _{1}">Δ₀ − Δ₁</span>) on the two seeds' mean f is 0.38 and 0.90 of the latter's length, against 0.03–0.19 for the other three. This is a description found after the fact over five cases; the part is not settled.</p>
 </section>
 <section class="finding" id="c9" aria-labelledby="c9-h">
 <div class="fhead"><span class="fn">C9</span><span class="chip s-strong"><span lang="zh">证据强</span><span lang="en">strong</span></span></div>
@@ -5460,6 +5444,118 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 <p class="f-bound" lang="en"><b class="f-k">Limits</b>A single transfer ratio is noisy (its denominator is a 15–27 point gain with an s.e. of 2–3 points), and the fixed text has only math and code, so finer differences between math tasks may not show on it.</p>
 </section>
 </section>
+<section id="c-plan" aria-labelledby="c-plan-h">
+<h2 id="c-plan-h"><span lang="zh">进行中和计划中</span><span lang="en">Ongoing and planned</span></h2>
+<section class="finding plan" id="p1" aria-labelledby="p1-h">
+<div class="fhead"><span class="fn">P1</span><span class="chip s-interim"><span lang="zh">进行中</span><span lang="en">running</span></span></div>
+<h3 id="p1-h"><span lang="zh">数学任务上的并行 RL 和 KodCode 上一样：4 个 worker 的平均和完整 batch 一样好，real 和 linear 都是</span><span lang="en">Parallel RL on a math task behaves as on KodCode: the average of 4 workers is as good as the full batch, for real and for linear</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>update 300 时，两种模型的 w = ¼ 都在两个完整 batch seed 平均值的约 2 点以内；real 的 w = ¼ 不比 w = ½ 差，且 w = ½ 时 linear 掉得更少。如果在各自更好的 w 下，linear 比完整 batch 少输 3 点以上（超过两个 seed 的差），就推翻。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>At update 300, w = ¼ is within about 2 points of the mean of the two full-batch seeds for both models; for real w = ¼ is no worse than w = ½, and linear drops less at w = ½. Falsified if, at each model's better w in {¼, ½}, linear loses at least 3 points less to the full batch than real does (exceeding the seed spread).</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>C4 在 KodCode 整套题上得到这个结果（update 300 时平均与完整 batch 相差在两个 seed 之差以内，两种分法一致）。Polaris easy 训练 500 步能把未见过的 NuminaMath 从 25% 提到 36–41%（128 题），留有足够空间看清两种模型在数学上的差距。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>C4 found this on the whole KodCode set (at update 300 the average falls within the two-seed spread of the full batch, with both splitting methods agreeing). Training on Polaris easy for 500 updates lifts held-out NuminaMath from 25% to 36–41% (128 problems), leaving room to separate the two models on math.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>Base Qwen3-0.6B 在 Polaris easy 上用 K = 4 个 worker 严格切分每步 32 道题（每 worker 8 题 × 4 个回答），各训练 300 步。合并 <span class="tex" data-tex="\theta _{0}">θ₀</span> + w Σ<sub>k</sub> <span class="tex" data-tex="\Delta">Δ</span><sub>k</sub>（real）和 π<sub>lin</sub>(w Σ<sub>k</sub> δ<sub>k</sub>)（linear），取 w = ¼ 和 ½，对照两个完整 batch run（seed 0、1），在 NuminaMath 整套评测集（500 题 × 4 个回答）上读。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Base Qwen3-0.6B trained on Polaris easy with K = 4 workers taking an exact quarter split of each update's 32 problems (8 problems × 4 answers per worker) for 300 updates. Compare merges <span class="tex" data-tex="\theta _{0}">θ₀</span> + w Σ<sub>k</sub> <span class="tex" data-tex="\Delta">Δ</span><sub>k</sub> (real) and π<sub>lin</sub>(w Σ<sub>k</sub> δ<sub>k</sub>) (linear) at w = ¼ and ½ against two full-batch runs (seeds 0 and 1) on the whole NuminaMath eval set (500 problems × 4 answers).</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+<section class="finding plan" id="p2" aria-labelledby="p2-h">
+<div class="fhead"><span class="fn">P2</span><span class="chip s-interim"><span lang="zh">进行中</span><span lang="en">running</span></span></div>
+<h3 id="p2-h"><span lang="zh">把互相干扰的任务 update 叠加起来时，缩放回各自最佳系数后，linear 和 real 的组合能力差不多</span><span lang="en">When interfering task updates are stacked, real and linear compose about equally well once each is evaluated at its own best scale</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>系数 c = 1 时，real 在两个数学任务相加（GSM8K + NuminaMath）和四任务叠加（GSM8K + NuminaMath + Polaris easy + KodCode）上会比 linear 多掉 3–6 点，因为总函数变化 <span class="tex" data-tex="\lVert f \rVert">|f|</span> 超过 real 的非线性阈值；系数降到 c = ½ 后，real 追回大部分损失，两种模型在各自更佳系数下的差距不超过 2 点。如果即使各自取 c ∈ {½, 1} 里更好的那个，linear 仍比 real 多保住 3 点以上，就推翻。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>At coefficient c = 1, real will drop 3–6 points more than linear on two math updates added (GSM8K + NuminaMath) and on a four-task stack (GSM8K + NuminaMath + Polaris easy + KodCode) because total <span class="tex" data-tex="\lVert f \rVert">|f|</span> crosses real's nonlinear threshold; at c = ½ real recovers most of the loss, leaving at most a 2-point gap at each model's better scale. Falsified if linear retains at least 3 points more than real even when each model uses its own better c in {½, 1}.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>C2 只确立了数学 + 代码相加（保留率 0.94–1.06），因为两类 update 几乎不改对方领域的文本（C3）。两个强数学任务相加和多任务叠加会直接产生干扰，正好把“线性是否让组合更容易”和 C6 的缩放效应分开。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>C2 established addition only for math + code (retention 0.94–1.06), where the two updates barely alter each other's text (C3). Adding two strong math tasks and stacking four tasks creates real interference, separating whether linearity helps composition from the scaling curve of C6.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>Base Qwen3-0.6B 第 500 步的 seed 0 update，real 读 <span class="tex" data-tex="\theta _{0}">θ₀</span> + c Σ<sub>k</sub> <span class="tex" data-tex="\Delta">Δ</span><sub>k</sub>，linear 读 π<sub>lin</sub>(c Σ<sub>k</sub> δ<sub>k</sub>)，取 c = ½ 和 1。两组组合：GSM8K + NuminaMath 在 GSM8K 整套评测集（1,319 题 × 4 个回答）上对照单任务 GSM8K；GSM8K + NuminaMath + Polaris easy + KodCode 在 KodCode 整套评测集（500 题 × 4 个回答）以及 GSM8K、NuminaMath 各 128 题 × 4 个回答上对照单任务。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Base Qwen3-0.6B seed-0 updates at update 500, read as <span class="tex" data-tex="\theta _{0}">θ₀</span> + c Σ<sub>k</sub> <span class="tex" data-tex="\Delta">Δ</span><sub>k</sub> (real) and π<sub>lin</sub>(c Σ<sub>k</sub> δ<sub>k</sub>) (linear) at c = ½ and 1. Two stacks: GSM8K + NuminaMath on the whole GSM8K test set (1,319 problems × 4 answers) against GSM8K alone; and GSM8K + NuminaMath + Polaris easy + KodCode on the whole KodCode set (500 × 4) plus GSM8K and NuminaMath (128 × 4 each) against single-task baselines.</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+<section class="finding plan" id="p9" aria-labelledby="p9-h">
+<div class="fhead"><span class="fn">P9</span><span class="chip s-interim"><span lang="zh">进行中</span><span lang="en">running</span></span></div>
+<h3 id="p9-h"><span lang="zh">在同一硬件和两个 seed 上，post-trained RL 在 Base RL 已经离开线性区的 KL 处仍留在 <span class="tex" data-tex="\theta _{0}">θ₀</span> 的线性区内</span><span lang="en">On the same hardware and across two seeds, post-trained RL stays in the <span class="tex" data-tex="\theta _{0}">θ₀</span> linear regime at a KL where Base RL has left it</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>同一 GB200 硬件、两个 seed 上：Base 0.6B 在 KL(π<sub>t</sub>‖π₀) ∈ [0.02, 0.08]（第 100–500 步）的开环捕获率不超过 60%，与 TPU Base 一致；post-trained 0.6B 的 seed 1 在相同 KL ≈ 0.04–0.09 下保持 ≥ 80%，两个 seed 在第 1,000 步仍保持 ≥ 70%；post-trained 1.5B 的 seed 1 在第 1,000 步保持 ≥ 95%。如果 GB200 Base 0.6B 在 KL ≥ 0.03 时捕获率达到 75% 以上，或者 post-trained 0.6B seed 1 在相同 KL 下与 Base 0.6B 相差不到 15 个百分点，就推翻。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>On the same GB200 hardware across two seeds: Base 0.6B has open-loop capture at most 60% at KL(π<sub>t</sub>‖π₀) in [0.02, 0.08] (updates 100–500), matching TPU Base; post-trained 0.6B seed 1 stays at least 80% at matched KL ≈ 0.04–0.09 and both seeds stay at least 70% at update 1,000; post-trained 1.5B seed 1 stays at least 95% at update 1,000. Falsified if GB200 Base 0.6B reaches at least 75% capture at KL ≥ 0.03, or if post-trained 0.6B seed 1 falls within 15 percentage points of Base 0.6B at matched KL.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>P5 在相同 KL ≈ 0.042–0.044 下看到 post-trained 0.6B 捕获率 91% 对 Base 0.6B 的 −86% 到 +23%，但那次比较跨了硬件（GB200 对 TPU）且 post-trained 只有 seed 0、只到第 500 步。这里补齐 GB200 Base 双 seed、post-trained 0.6B seed 1 与第 1,000 步以及 1.5B seed 1，做成同硬件双 seed 的严格对照（对应 F3、N1、C10）。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>P5 found 91% capture for post-trained 0.6B against −86% to +23% for Base 0.6B at matched KL ≈ 0.042–0.044, but across hardware (GB200 vs TPU) and with seed 0 through update 500 only for post-trained. This adds both GB200 Base seeds, post-trained 0.6B seed 1 and update 1,000, and 1.5B seed 1 for a same-hardware, two-seed check (bearing on F3, N1 and C10).</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>在已有 GB200 real run 的评估回答（128 道 MATH-500 题 × 4 个回答，温度 0.6）上测开环捕获率 1 − KL(π<sub>t</sub>‖π<sub>lin</sub>) / KL(π<sub>t</sub>‖π₀) 及随机方向对照：Base 0.6B（seed 0、1，步数 100、300、500），post-trained 0.6B（seed 1 步数 50、150、500、1,000；seed 0 步数 1,000），post-trained 1.5B（seed 1 步数 1,000）。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Measure open-loop capture 1 − KL(π<sub>t</sub>‖π<sub>lin</sub>) / KL(π<sub>t</sub>‖π₀) and the random-direction control on existing GB200 real-arm eval rollouts (128 MATH-500 problems × 4 answers, temperature 0.6): Base 0.6B (seeds 0 and 1, updates 100, 300, 500), post-trained 0.6B (seed 1 at updates 50, 150, 500, 1,000; seed 0 at update 1,000), and post-trained 1.5B (seed 1 at update 1,000).</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+<section class="finding plan" id="p3" aria-labelledby="p3-h">
+<div class="fhead"><span class="fn">P3</span><span class="chip s-moderate"><span lang="zh">有结果</span><span lang="en">result in</span></span></div>
+<h3 id="p3-h"><span lang="zh">同一硬件、同等数据量下，把数学和代码拆给两个 worker 独立训练再相加（w = 1），在代码任务上能追平联合训练</span><span lang="en">On the same hardware and matched data budget, training math and code on two separate workers and adding them (w = 1) matches joint training on code</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>update 300、w = 1 时，real 和 linear 的跨任务合并在 KodCode 整套题上都落在各自联合训练的 ±2.5 点以内。如果任一模型的 w = 1 合并落后联合训练超过 3.5 点，或 linear 相对联合训练的差距比 real 好超过 3 点，就推翻。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>At update 300 and w = 1, both real and linear cross-task merges land within ±2.5 points of joint training on the whole KodCode set. Falsified if either model's w = 1 merge trails joint training by more than 3.5 points, or if linear beats real's merge-minus-joint gap by more than 3 points.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>C7 用不同硬件（H100 混合 run 对 GB200 单任务 run）而且只有 real 的 128 题结果。这里把联合 run 和分开的 worker 都放在 H100 上，每步数据量严格对齐（各 16 题 vs 联合 32 题），两种模型同时在整套题上检验。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>C7 compared across chips (an H100 mixed run against GB200 single-task runs) on 128 problems for real only. Here both the joint run and the separate workers train on H100 with matched per-step data (16 problems per worker vs 32 joint) and are read on the whole KodCode set for both models.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>Base Qwen3-0.6B 在 H100 上训练 300 步（seed 0）：一个联合 run 在 DAPO + KodCode 交替数据上每步 32 题 × 4 个回答，对比两个独立 worker（一个只看 DAPO、一个只看 KodCode，各每步 16 题 × 4 个回答）的合并 <span class="tex" data-tex="\theta _{0}">θ₀</span> + w(<span class="tex" data-tex="\Delta">Δ</span><sub>math</sub> + <span class="tex" data-tex="\Delta">Δ</span><sub>code</sub>) 和 π<sub>lin</sub>(w(δ<sub>math</sub> + δ<sub>code</sub>))，取 w = ½ 和 1，在 KodCode 整套评测集（500 题 × 4 个回答）上读。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Base Qwen3-0.6B trained on H100 for 300 updates (seed 0): one joint run on interleaved DAPO + KodCode (32 problems × 4 answers per update) compared against two independent workers (one on DAPO, one on KodCode, 16 × 4 each) merged as <span class="tex" data-tex="\theta _{0}">θ₀</span> + w(<span class="tex" data-tex="\Delta">Δ</span><sub>math</sub> + <span class="tex" data-tex="\Delta">Δ</span><sub>code</sub>) and π<sub>lin</sub>(w(δ<sub>math</sub> + δ<sub>code</sub>)) at w = ½ and 1, read on the whole KodCode eval set (500 problems × 4 answers).</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>预测成立。real 联合训练 67.2%，w = 1 合并 65.8%（配对差 −1.4 ± 1.5 点，<span class="tex" data-tex="\lVert f \rVert">|f|</span> 为联合的 1.77 倍，cosine 0.77），w = ½ 为 64.7%（−2.5 ± 1.3）。linear 联合训练 67.5%，w = 1 合并 67.5%（+0.0 ± 1.0 点，<span class="tex" data-tex="\lVert f \rVert">|f|</span> 为联合的 1.11 倍，cosine 0.77），w = ½ 为 64.0%（−3.5 ± 1.1）。两者 w = 1 都在联合训练的 1 个 s.e. 内（数学一侧尚未在整套题上读）。</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>Prediction holds. Real joint training scores 67.2%; w = 1 gives 65.8% (paired −1.4 ± 1.5 points, <span class="tex" data-tex="\lVert f \rVert">|f|</span> 1.77× joint, cosine 0.77) and w = ½ gives 64.7% (−2.5 ± 1.3). Linear joint training scores 67.5%; w = 1 gives 67.5% (+0.0 ± 1.0 points, <span class="tex" data-tex="\lVert f \rVert">|f|</span> 1.11× joint, cosine 0.77) and w = ½ gives 64.0% (−3.5 ± 1.1). Both w = 1 merges sit within 1 s.e. of joint training (the math half is not yet read on a whole eval set).</p>
+</section>
+<section class="finding plan" id="p4" aria-labelledby="p4-h">
+<div class="fhead"><span class="fn">P4</span><span class="chip s-moderate"><span lang="zh">有结果</span><span lang="en">result in</span></span></div>
+<h3 id="p4-h"><span lang="zh">在 KodCode 的第二个 seed 上，放大 update 时 real 依然下降，而 linear 保持平坦而不是继续大幅上升</span><span lang="en">On the second KodCode seed, scaling up still hurts real while linear stays flat rather than climbing sharply</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>KodCode seed 1（update 300）在整套题上：real 在 <span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span> 到 1 附近见顶、<span class="tex" data-tex="\alpha = 1.5">α = 1.5</span> 下降；linear 在 <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span> 的提升不超过 +1.0 点（小于 seed 0 的 +1.9 点），说明 C4 里只用 seed 0 做大小匹配引入了种子偏差。如果 linear seed 1 在 <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span> 涨超过 2.5 点（超过 71.2%），或者 real seed 1 在 <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span> 上升，就推翻。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>On KodCode seed 1 (update 300, whole set): real peaks near <span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span>–1 and drops at <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span>; linear gains at most +1.0 point at <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span> (less than seed 0's +1.9), showing that size-matching against seed 0 alone in C4 carried seed bias. Falsified if linear seed 1 gains at least +2.5 points at <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span> (above 71.2%), or if real seed 1 rises at <span class="tex" data-tex="\alpha">α</span> = 1.5.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>C6 的缩放曲线只测了 seed 0；在 KodCode update 300 上，real seed 0（70.4%）偏高而 linear seed 0（66.3%）偏低且函数方向偏离合并点（cosine 0.63–0.67，而 seed 1 达 0.97），需要测 seed 1 才能把缩放效应和种子运气分开。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>C6's scaling curves used seed 0 only. On KodCode at update 300, real seed 0 (70.4%) is the high seed while linear seed 0 (66.3%) is the low outlier (function cosine 0.63–0.67 with the merges, against 0.97 for seed 1), so checking seed 1 separates scaling from seed luck.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>KodCode 完整 batch run 的 seed 1（update 300），real 读 <span class="tex" data-tex="\theta _{0} + \alpha \Delta">θ₀ + αΔ</span><sub>1</sub>，linear 读 π<sub>lin</sub>(<span class="tex" data-tex="\alpha">α</span>δ<sub>1</sub>)，取 <span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span>、1、1.5，在 KodCode 整套评测集（500 题 × 4 个回答）上读。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Seed 1 of the full-batch KodCode runs at update 300, read as <span class="tex" data-tex="\theta _{0} + \alpha \Delta">θ₀ + αΔ</span><sub>1</sub> (real) and π<sub>lin</sub>(<span class="tex" data-tex="\alpha">α</span>δ<sub>1</sub>) (linear) at <span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span>, 1 and 1.5 on the whole KodCode eval set (500 problems × 4 answers).</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>预测成立。real seed 1：<span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span> 为 69.0%（相对 <span class="tex" data-tex="\alpha = 1">α = 1</span> 的 67.8% 为 +1.2 ± 0.9 点），<span class="tex" data-tex="\alpha = 1.5">α = 1.5</span> 降到 65.0%（−2.8 ± 1.1 点）。linear seed 1 完全平坦：<span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span>、1、1.5 分别是 68.8%（+0.0 ± 0.5）、68.8%、68.6%（−0.2 ± 0.6）。按 seed 1 函数大小匹配后，两种模型在 C4 的 w = ¼ 合并都只比参照低不到 0.8 点；linear 相对 real 的优势是放大不掉点，而不是在未欠训练的 seed 上靠 <span class="tex" data-tex="\alpha">α</span> &gt; 1 涨点。</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>Prediction holds. Real seed 1 scores 69.0% at <span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span> (+1.2 ± 0.9 points over 67.8% at <span class="tex" data-tex="\alpha = 1">α = 1</span>) and drops to 65.0% at <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span> (−2.8 ± 1.1). Linear seed 1 is flat: 68.8% at <span class="tex" data-tex="\alpha = \tfrac{3}{4}">α = ¾</span> (+0.0 ± 0.5), 68.8% at <span class="tex" data-tex="\alpha = 1">α = 1</span> and 68.6% at <span class="tex" data-tex="\alpha = 1.5">α = 1.5</span> (−0.2 ± 0.6). Size-matched against seed 1, both arms' w = ¼ merges in C4 sit within 0.8 points of their references; linear's real edge is flatness under overscaling rather than climbing past <span class="tex" data-tex="\alpha = 1">α = 1</span> on a well-trained seed.</p>
+</section>
+<section class="finding plan" id="p5" aria-labelledby="p5-h">
+<div class="fhead"><span class="fn">P5</span><span class="chip s-moderate"><span lang="zh">有结果</span><span lang="en">result in</span></span></div>
+<h3 id="p5-h"><span lang="zh">在相同的策略 KL 变化下，post-trained 模型的真实 RL 更新本身就接近线性，而 Base 模型不是</span><span lang="en">At matched policy KL from <span class="tex" data-tex="\theta _{0}">θ₀</span>, real RL's own update stays close to linear on post-trained models and departs sharply on Base</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>在相同的每 token KL(π<sub>t</sub>‖π₀) 下比较开环捕获率 1 − KL(π<sub>t</sub>‖π<sub>lin</sub>) / KL(π<sub>t</sub>‖π₀)：如果 post-trained 0.6B 在 KL ≈ 0.04–0.09 时仍明显高于 Base 0.6B（而不是落在同一条随 KL 下降的曲线上），就说明差异来自 post-training 起点，而非移动距离小。如果 post-trained 0.6B 和 Base 0.6B 在相同 KL 下捕获率相差不到 15 个百分点，就推翻。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>Comparing open-loop capture 1 − KL(π<sub>t</sub>‖π<sub>lin</sub>) / KL(π<sub>t</sub>‖π₀) at matched per-token KL(π<sub>t</sub>‖π₀): if post-trained 0.6B stays far above Base 0.6B at KL ≈ 0.04–0.09 rather than lying on the same curve against KL, the difference comes from the post-trained start rather than small distance. Falsified if post-trained 0.6B and Base 0.6B differ by less than 15 percentage points at matched KL.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>N1 表明 post-trained 0.6B 和 1.5B 上 linear RL 在 1,000 步内能追平 real RL，而 F3 和 C10 只测了 Base 0.6B 上 real 自身的 update 不是线性的。这一步补上 post-trained 模型的开环检验，并把“距离近”这个混淆因素排掉。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>N1 showed closed-loop linear RL reaches real RL through 1,000 updates on post-trained 0.6B and 1.5B, while F3 and C10 tested real's own update only on Base 0.6B. This checks open-loop linearity on post-trained models and controls for policy distance.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>直接读取已完成的开环捕获和插值记录（无新 GPU 成本）：post-trained 1.5B（seed 0，步数 10–1,000）和 post-trained 0.6B（seed 0，步数 50–500）在 128 道 MATH-500 题（前 256 条及全部 512 条回答）上的 KL(π<sub>t</sub>‖π₀) 与捕获率，对照 Base 0.6B（2 个 seed × 2 种芯片，步数 50–500，共 20 个点）。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Read existing open-loop capture and interpolation records (no new GPU runs): KL(π<sub>t</sub>‖π₀) and capture on 128 MATH-500 problems (both first-256 and all-512 responses) for post-trained 1.5B (seed 0, updates 10–1,000) and post-trained 0.6B (seed 0, updates 50–500) against Base 0.6B (2 seeds × 2 chips, updates 50–500, 20 points).</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>预测成立，“距离解释”被排除。在完全相同的 KL ≈ 0.042–0.044（前 256 条）下，post-trained 0.6B（第 150 步）捕获率为 91.0%（全 512 条 90.3% [89.1%, 90.9%]），Base 0.6B 只有 −86.4% 到 +23.2%（全部 20 个点的 95% 上界都不超过 67%）。即使 post-trained 0.6B 走到 KL = 0.092（Base 最大值 0.054 的近两倍，参数范数 <span class="tex" data-tex="\lVert \Delta \theta \rVert = 0.40">|Δθ| = 0.40</span> 相同），捕获率仍有 83.5%；post-trained 1.5B 第 1,000 步 KL = 0.0031、捕获率 99.0%、切线份额 94%。边界：post-trained 仅 1 个 seed（GB200），Base 在 TPU 上；同硬件双 seed 复现见 P9。</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>Prediction holds and rules out the distance explanation. At matched KL ≈ 0.042–0.044 (first 256 rows), post-trained 0.6B (update 150) has 91.0% capture (all 512: 90.3% [89.1%, 90.9%]) against −86.4% to +23.2% for Base 0.6B (every upper 95% CI across all 20 Base points is at most 67%). Even at KL = 0.092 (nearly twice Base's maximum 0.054, at the same parameter norm <span class="tex" data-tex="\lVert \Delta \theta \rVert = 0.40">|Δθ| = 0.40</span>), post-trained 0.6B still captures 83.5%; post-trained 1.5B at update 1,000 has KL = 0.0031, 99.0% capture and 94% tangent share. Limit: post-trained is seed 0 on GB200, Base is on TPU; same-hardware two-seed check is P9.</p>
+</section>
+<section class="finding plan" id="p6" aria-labelledby="p6-h">
+<div class="fhead"><span class="fn">P6</span><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
+<h3 id="p6-h"><span lang="zh">在起飞后且仍有明显提升空间的 checkpoint 上重新展开，闭环 linear RL 能追平继续训练的 real RL</span><span lang="en">Re-expanded at a post-takeoff checkpoint that still has room to gain, closed-loop linear RL matches continued real RL</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>从 KodCode real run 第 50 或 100 步（起飞后，real 到第 500 步还能再涨约 6–10 点）出发，在 <span class="tex" data-tex="\theta _T">θ_T</span> 处重新线性化并跑闭环 linear RL 到第 500 步，两个 seed 平均与 real 的差距落在 ±1.5 点以内，小于从 <span class="tex" data-tex="\theta _{0}">θ₀</span> 展开的 linear 落后幅度（3–4 点）。如果两个 seed 平均仍落后 real 超过 2.5 点，就推翻。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>Starting from update 50 or 100 of a real KodCode run (after takeoff, where real still gains about 6–10 points by update 500), closed-loop linear RL expanded at <span class="tex" data-tex="\theta _T">θ_T</span> matches real within ±1.5 points across two seeds, shrinking the 3–4 point lag from <span class="tex" data-tex="\theta _{0}">θ₀</span>. Falsified if the two-seed mean still trails real by more than 2.5 points.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>11-18 的 N4 和本页 C11 都没有把这件事测清楚：N4 里起飞后对照本身只涨了不到 1 点，C11 是开环读 real 的位移且 10 个格子里有 8 个后续涨幅不到 4 点。这里选一个起飞后仍有大涨幅的任务，用两个 seed 直接测闭环。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>Neither N4 (11-18) nor C11 settled this: N4's post-takeoff controls gained under 1 point, and C11 was open-loop with 8 of 10 cells gaining under 4 points after <span class="tex" data-tex="\theta _T">θ_T</span>. Choosing a task with large post-takeoff gain tests closed-loop re-linearization directly with two seeds.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>Base Qwen3-0.6B 在 KodCode 上取 real run 起飞后的权重 <span class="tex" data-tex="\theta _T">θ_T</span>（T = 50 或 100，2 个 seed），从 <span class="tex" data-tex="\theta _T">θ_T</span> 同时继续 real RL（对照）和在 <span class="tex" data-tex="\theta _T">θ_T</span> 处展开的闭环 linear RL π<sub>lin,T</sub>(δ) = softmax(z<sub>T</sub> + J(<span class="tex" data-tex="\theta _T">θ_T</span>)δ) 到第 500 步，在 KodCode 整套评测集（500 题 × 4 个回答）上配对比较。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>From post-takeoff checkpoints <span class="tex" data-tex="\theta _T">θ_T</span> (T = 50 or 100, 2 seeds) of Base Qwen3-0.6B on KodCode, continue real RL (control) and closed-loop linear RL expanded at <span class="tex" data-tex="\theta _T">θ_T</span>, π<sub>lin,T</sub>(δ) = softmax(z<sub>T</sub> + J(<span class="tex" data-tex="\theta _T">θ_T</span>)δ), to update 500, compared paired on the whole KodCode eval set (500 problems × 4 answers).</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+<section class="finding plan" id="p7" aria-labelledby="p7-h">
+<div class="fhead"><span class="fn">P7</span><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
+<h3 id="p7-h"><span lang="zh">顺序 RL 的反向迁移优势（NuminaMath 后继续练 Polaris）大部分来自缩放效应，而跨领域遗忘两种模型相近</span><span lang="en">Linear's reverse-transfer gain in sequential RL (Polaris after NuminaMath) is mostly a scaling effect, while cross-domain forgetting is similar for both models</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>从 NuminaMath 第 300 步出发在 Polaris easy 上续训 50 步后，按相同数学函数大小 |f<sub>math</sub>| 对照缩放起点（<span class="tex" data-tex="\alpha">α</span> ∈ {1, 1.25, 1.5}），linear 相对 real 的额外反向迁移收益缩小一半以上（小于 1.5 点）。跨领域续训 KodCode 50 步时，两种模型都保留 95% 以上的 NuminaMath 准确率。如果在两个 seed 上，按函数大小匹配后 linear 在 NuminaMath 上仍比 real 多涨 2.5 点以上，或在续训 KodCode 时少遗忘 3 点以上，就推翻。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>After 50 updates of Polaris-easy RL starting from NuminaMath update 300, matching math function size |f<sub>math</sub>| against the starting checkpoint scaled by <span class="tex" data-tex="\alpha">α</span> ∈ {1, 1.25, 1.5} removes at least half of linear's extra reverse-transfer gain (leaving under 1.5 points). When continuing on KodCode for 50 updates, both models retain over 95% of NuminaMath accuracy. Falsified if across two seeds linear still gains at least 2.5 points more than real above its size-matched curve on NuminaMath, or forgets at least 3 points less during KodCode continuation.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>Yihe 11-27 看到：NuminaMath 训练后再在 Polaris 上训练几步，NuminaMath 上 linear 涨 +1.9 ± 0.7，real +0.0 ± 0.7（一个 seed）。但 C6 显示 update 放大到 <span class="tex" data-tex="\alpha">α</span> &gt; 1 时 real 会掉、linear 不掉，在一个 KodCode seed 上 linear 还会升，所以这个差别可能来自 update 的大小。这里加上两个 seed、函数大小对照，以及跨领域遗忘的对照（C3 的领域局部性）。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>Yihe saw on 11-27 that after NuminaMath training, a few more updates on Polaris raise NuminaMath by +1.9 ± 0.7 for linear and +0.0 ± 0.7 for real (one seed). But C6 shows that scaling an update past <span class="tex" data-tex="\alpha = 1">α = 1</span> hurts real and not linear, and on one KodCode seed raises linear, so the difference may come from the size of the update. This adds two seeds, a function-size control, and a cross-domain forgetting control (the domain locality of C3).</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>从 Base Qwen3-0.6B 在 NuminaMath 第 300 步的 4 个 checkpoint（real/linear × 2 个 seed）出发，各续训 50 步 Polaris easy 和 50 步 KodCode。对照：起点 checkpoint 缩放 <span class="tex" data-tex="\alpha">α</span> ∈ {1, 1.25, 1.5}。在 NuminaMath（500 题 × 4 个回答）和 KodCode（500 题 × 4 个回答）整套评测集上配对比较。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Starting from 4 Base Qwen3-0.6B NuminaMath checkpoints at update 300 (real and linear × 2 seeds), run 50 updates on Polaris easy and 50 updates on KodCode. Control: the starting checkpoints scaled by <span class="tex" data-tex="\alpha">α</span> ∈ {1, 1.25, 1.5}. Compare paired on the whole NuminaMath (500 × 4) and KodCode (500 × 4) eval sets.</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+<section class="finding plan" id="p8" aria-labelledby="p8-h">
+<div class="fhead"><span class="fn">P8</span><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
+<h3 id="p8-h"><span lang="zh">用 TF32 切线乘法加 fp16 切线缓存给 linear RL 提速 25%，在长步数下会随 |δ| 增大而漂移</span><span lang="en">Speeding up linear RL by 25% with TF32 tangent matmuls and an fp16 tangent cache drifts over long runs as |δ| grows</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>保持 attention 为 fp32 最高精度能避免前几十步的立刻失配，但超过约 100–200 步后，fp16 切线缓存会在 C10 发现的 1% 低概率 token 上积累误差，使采样器与学习器 log p 差超过 10<sup>−3</sup> 或准确率偏离 fp32 超过 2 点。如果跑到第 300 步时采样器–学习器差始终小于 10<sup>−3</sup>、低概率 token 最大 logit 差小于 0.05、且 KodCode 准确率与 fp32 相差在 1.5 点以内，就推翻并可直接采用该加速。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>Keeping attention at fp32 highest precision prevents immediate early mismatch, but past updates 100–200 the fp16 tangent cache accumulates error on the 1% low-probability tokens of C10, pushing the sampler–learner log p gap above 10<sup>−3</sup> or accuracy more than 2 points off fp32. Falsified if through update 300 the sampler–learner gap stays under 10<sup>−3</sup>, max logit error on low-probability tokens stays under 0.05, and KodCode accuracy stays within 1.5 points of fp32, in which case we adopt the speedup.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>以前 bf16 的 linear 采样器前 20 步看不出问题，sampler 和 learner 的差距随 |δ| 变大：update 20 时 0.02，30 时 0.12，40 时 0.49，MATH-500 从 update 25 的 66% 掉到 update 50 的 6%。TF32 曾让一个 4B 的 linear run 发散，少数 token 上误差达 158 nats。新的 TF32 切线乘法 + fp16 切线缓存快 25%，目前只测了 3 步。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>An earlier bf16 linear sampler looked fine for 20 updates, then its sampler–learner gap grew with |δ|: 0.02 at update 20, 0.12 at 30, 0.49 at 40, and MATH-500 fell from 66% at update 25 to 6% at update 50. TF32 once made a 4B linear run diverge, with errors of 158 nats on a few tokens. The new TF32 tangent matmul with an fp16 tangent cache is 25% faster and has been checked for 3 updates only.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>Base Qwen3-0.6B 在 KodCode 上跑 1 个 300 步 linear RL（与已有 fp32 linear seed 1 完全相同的数据和采样种子），开启 TF32 切线乘法与 fp16 切线缓存（attention 保持 fp32）。逐步对照 fp32 参照的采样器–学习器 log p 差、1% 低概率 token 上的最大 logit 差，以及第 100、300 步在 KodCode 整套评测集（500 题 × 4 个回答）上的准确率。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>One 300-update Base Qwen3-0.6B linear RL run on KodCode (exact same data and sampling seeds as the existing fp32 linear seed 1) with TF32 tangent matmuls and an fp16 tangent cache (attention kept in fp32). Compare step-by-step against the fp32 reference on sampler–learner log p gap, max logit error on the 1% low-probability tokens, and whole KodCode accuracy (500 × 4) at updates 100 and 300.</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+</section>
+
 </div>
 </div>
 <div class="tabpane" id="pane-n1118" role="tabpanel" aria-labelledby="tab-n1118" hidden>
