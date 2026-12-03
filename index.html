@@ -620,7 +620,9 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 <li><span lang="zh">Natural policy gradient：update 留在 Fisher 的前几个特征方向里（top Fisher eigenspace）。</span><span lang="en">Natural policy gradient: the update remains in the top Fisher eigenspace.</span></li>
 <li><span lang="zh">把 RL update 投影到 feature kernel 的特征空间上，把 real 和 linear 的差 <span class="tex" data-tex="\Delta">Δ</span> − δ 投影到 feature kernel 的特征空间上。如果 RL update 本身大多是低秩的，第 6 条自然成立。</span><span lang="en">Project the RL update onto the eigenspace of the feature kernel, and project the real–linear difference <span class="tex" data-tex="\Delta">Δ</span> − δ onto it. If the RL update itself is mostly low rank, point 6 holds naturally.</span></li>
 <li><span lang="zh">策略空间上的差别可能很吵（行为上的）；但 linear 在权重空间的变化可能更干净，直接指向任务空间。可以用 <span class="tex" data-tex="\theta _{0} + (\Delta">θ₀ + (Δ</span> − δ)。</span><span lang="en">Differences in policy space can be noisy (behavioural); the change in linear weight space may be cleaner and point straight into the task space. Study <span class="tex" data-tex="\theta _{0} + (\Delta">θ₀ + (Δ</span> − δ).</span></li>
-<li><span lang="zh">Model 越 sparse 越好 merge。</span><span lang="en">The sparser the update, the better it merges.</span></li>
+<li><span lang="zh">Model 越 sparse 越好 merge，怎么 illustrate 这个事情。</span><span lang="en">The sparser the model's update, the better it merges; how do we illustrate this?</span></li>
+<li><span lang="zh">学一个 linear 的 advantage function，然后就可以学一个 linear Q function，然后 policy 就可以用这个 linear Q function 的 De⁠lta 来得到。</span><span lang="en">Learn a linear advantage function, and then a linear Q function; the policy can then be obtained from that linear Q function's delta.</span></li>
+<li><span lang="zh">怎么用上 off-policy 的 negative samples：可能可以通过第 10 条来解决，也可能可以通过直接的 sc 或 linear sc 解决。</span><span lang="en">How to use off-policy negative samples: perhaps through point 10, perhaps directly through sc or linear sc.</span></li>
 </ol>
 <h3><span lang="zh">第 2 条和 eNTK 的联系</span><span lang="en">How point 2 connects to the eNTK</span></h3>
 <p class="f-thought" lang="zh">第 2 条那篇 blog 的方法是梯度点积：每个训练 token 的分数 = 它的梯度和“hacking 的 REINFORCE 梯度”的内积，屏蔽分数最高的 1% token，Impossible LiveCodeBench 上的 hacking 从 71% 降到 0%。对 linear 模型，这个内积正好是 <span class="tex" data-tex="\theta _{0}">θ₀</span> 处的 eNTK 核乘上 advantage，而且是精确的，没有高阶项。所以 linear 把影响函数从近似变成精确的 credit assignment，这是第 1、2 条的共同方法。</p>
@@ -661,8 +663,8 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 <p class="f-what" lang="en"><b class="f-k">Prediction</b>Keeping the top 5–20% of coordinates per tensor leaves math + code addition retention unchanged or better, and 4-worker merges break less when scaled (w = 1). Falsified if retention drops by more than 5 points.</p>
 <p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>C2：数学 + 代码相加两边保留 0.94–1.06；C4：放大的合并 real 崩得多；C3：两个 update 在权重里几乎正交。</p>
 <p class="f-thought" lang="en"><b class="f-k">Earlier results</b>C2: math + code addition keeps 0.94–1.06 of each gain; C4: scaled merges break real more; C3: the two updates are nearly orthogonal in weights.</p>
-<p class="f-data" lang="zh"><b class="f-k">实验</b>给 gpu_compose 加稀疏化选项（幅值前 p%，或 DARE 式随机丢弃再放大，p = 1、5、20%），在 C2 的对和 C4 的 worker 上评测，real 和 linear 都做。约 20 个评测格子。</p>
-<p class="f-data" lang="en"><b class="f-k">Experiment</b>Add sparsification to gpu_compose (top p% by magnitude, or DARE-style drop and rescale, p = 1, 5, 20%); evaluate on C2's pairs and C4's workers, real and linear. About 20 eval cells.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>给 gpu_compose 加稀疏化选项（幅值前 p%，或 DARE 式随机丢弃再放大，p = 1、5、20%），在 C2 的对和 C4 的 worker 上评测，real 和 linear 都做。约 20 个评测格子。 怎么展示：一张图，横轴是每个张量保留的比例 p（100% 到 1%），纵轴是合并后的保留率，real 和 linear 各一条线；另一张图，横轴是两个 update 支撑集的重叠比例，纵轴是保留率，每个 update 对是一条线上的一个点。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Add sparsification to gpu_compose (top p% by magnitude, or DARE-style drop and rescale, p = 1, 5, 20%); evaluate on C2's pairs and C4's workers, real and linear. About 20 eval cells. How to show it: one figure with the kept fraction p per tensor (100% to 1%) on x and merge retention on y, one line each for real and linear; a second with the support overlap of the two updates on x and retention on y, one point per pair of updates.</p>
 <p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
 <p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
 </section>
@@ -726,19 +728,43 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 <p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
 <p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
 </section>
+<section class="finding plan" id="e9" aria-labelledby="e9-h">
+<div class="fhead"><span class="fn">E9</span><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
+<h3 id="e9-h"><span lang="zh">（第 10 条）在 <span class="tex" data-tex="\theta _{0}">θ₀</span> 的 eNTK 特征上回归出一个线性的 advantage（Q）函数，它的权重直接给出一个 linear policy，不用逐步做 RL</span><span lang="en">(Point 10) Regressing a linear advantage (Q) function on <span class="tex" data-tex="\theta _{0}">θ₀</span>'s eNTK features gives a linear policy directly from its weights, without step-by-step RL</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>把采样回答的 advantage 回归到特征 J₀ 上得到权重 w，策略 π<sub>lin</sub>(ηw) = softmax(z₀ + ηJ₀w) 就是“π₀ 乘上 exp(Q/β)”的一步策略改进；在同样的 KL 下，它的准确率达到 linear RL 涨分的一半以上，多轮（重新采样、再回归）后接近 linear RL。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>Regressing the sampled answers' advantages onto the features J₀ gives weights w, and π<sub>lin</sub>(ηw) = softmax(z₀ + ηJ₀w) is one step of policy improvement, π₀ times exp(Q/β); at the same KL it reaches over half of linear RL's gain, and a few rounds (resample, regress again) come close to linear RL.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>C8：post-trained 的 RL 几乎就是 <span class="tex" data-tex="\theta _{0}">θ₀</span> 处的线性模型；linear 模型的 logit 变化正好是 J₀δ，所以一个线性 Q 函数和一个 linear policy 是同一个东西。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>C8: post-trained RL is nearly the linear model at <span class="tex" data-tex="\theta _{0}">θ₀</span>; the linear model's logit change is exactly J₀δ, so a linear Q function and a linear policy are the same object.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>用 E2 的 JVP/VJP 代码做最小二乘（共轭梯度）：在 <span class="tex" data-tex="\theta _{0}">θ₀</span> 采样的回答上把每个 token 的 advantage 回归到 J₀ 上，扫 η 读 KL 和准确率；再做 3–5 轮“采样、回归”。post-trained 0.6B，KodCode 或数学。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Least squares (conjugate gradient) with E2's JVP/VJP code: regress each token's advantage onto J₀ over answers sampled from <span class="tex" data-tex="\theta _{0}">θ₀</span>, sweep η and read KL and accuracy; then 3–5 rounds of sample and regress. Post-trained 0.6B, KodCode or math.</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+<section class="finding plan" id="e10" aria-labelledby="e10-h">
+<div class="fhead"><span class="fn">E10</span><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
+<h3 id="e10-h"><span lang="zh">（第 11 条）off-policy 的错误回答（negative samples）对 linear 有用，对 real 用处小或有害</span><span lang="en">(Point 11) Off-policy wrong answers (negative samples) help linear, and help real little or hurt it</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>在训练里加入别的模型写的错误回答（负 advantage），linear（以及 E9 的回归）的准确率提高，real 不提高或下降；理由：linear 的特征 J₀ 固定，别人的样本也落在同一个特征空间里。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>Adding wrong answers written by another model (negative advantage) to training raises linear's accuracy (and E9's regression), while real gains nothing or loses; the reason: linear's features J₀ are fixed, so other models' samples live in the same feature space.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>C9：模型写的文本不会把模型推出线性区；E6：linear 可能更耐 off-policy。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>C9: model-written text does not push the model out of the linear regime; E6: linear may tolerate off-policy data better.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>负样本来自 Base 0.6B 或 1.5B 的错误回答，每步按固定比例加入，三种做法比较：real、linear、E9 的线性回归；sc（score centering）和 linear sc 的具体做法待澄清。post-trained 0.6B，300 步，两个 seed。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Negatives are wrong answers from Base 0.6B or 1.5B, mixed in at a fixed fraction per update; compare real, linear, and E9's linear regression; the exact form of sc (score centering) and linear sc is to be clarified. Post-trained 0.6B, 300 updates, two seeds.</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
 </section>
 <section id="m-q" aria-labelledby="m-q-h">
 <h2 id="m-q-h"><span lang="zh">要讨论的</span><span lang="en">To discuss</span></h2>
 <ol>
 <li><span lang="zh">第 4 条的“最高 − 最低”指什么？</span><span lang="en">What does “highest − lowest” in point 4 mean?</span></li>
-<li><span lang="zh">第 5 条的“score centering”指什么？</span><span lang="en">What does “score centering” in point 5 mean?</span></li>
-<li><span lang="zh">先做哪几个？Claude 的建议：先 E1、E2（只用现有 checkpoint，直接回答 linear 能不能做子空间分解），再 E4（credit assignment 和 reward hacking 的共同方法）。</span><span lang="en">Which first? Claude suggests E1 and E2 (existing checkpoints only; they answer directly whether linear can decompose an update), then E4 (the method shared by credit assignment and reward hacking).</span></li>
+<li><span lang="zh">第 5、11 条的“score centering”“sc / linear sc”指什么？</span><span lang="en">What do “score centering” (point 5) and “sc / linear sc” (point 11) mean?</span></li>
+<li><span lang="zh">先做哪几个？Claude 的建议：先 E1、E2（只用现有 checkpoint，直接回答 linear 能不能做子空间分解），再 E4 和 E9（E4 是 credit assignment 和 reward hacking 的共同方法；E9 和 E2 用同一套代码，而且它决定第 10、11 条）。</span><span lang="en">Which first? Claude suggests E1 and E2 (existing checkpoints only; they answer whether linear can decompose an update), then E4 and E9 (E4 is the method shared by credit assignment and reward hacking; E9 uses E2's code and decides points 10 and 11).</span></li>
 </ol>
 </section>
 </div>
 </div>
 <div class="tabpane" id="pane-n1124" role="tabpanel" aria-labelledby="tab-n1124">
-<p class="statusline"><span class="chip s-interim"><span lang="zh">中期：NuminaMath 上的并行 RL 还在算</span><span lang="en">Interim: parallel RL on NuminaMath still running</span></span><span lang="zh">数字读到 12-02 20:44 PST</span><span lang="en">Numbers read 12-02 20:44 PST</span> · <a href="#c-plan"><span lang="zh">进行中和计划中的实验</span><span lang="en">ongoing and planned experiments</span></a></p>
+<p class="statusline"><span class="chip s-interim"><span lang="zh">中期：NuminaMath 上的并行 RL 还在算</span><span lang="en">Interim: parallel RL on NuminaMath still running</span></span><span lang="zh">数字读到 12-02 20:50 PST</span><span lang="en">Numbers read 12-02 20:50 PST</span> · <a href="#c-plan"><span lang="zh">进行中和计划中的实验</span><span lang="en">ongoing and planned experiments</span></a></p>
 <div class="n-body">
 <section id="c-summary" aria-labelledby="c-summary-h">
 <h2 id="c-summary-h"><span lang="zh">11-24 – 12-01：RL update 的组合，和并行 RL</span><span lang="en">11-24 – 12-01: composing RL updates, and parallel RL</span></h2>
