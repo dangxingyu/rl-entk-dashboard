@@ -560,11 +560,11 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 #pane-n1118 .f-k { margin-right: .5em; }
 /* 11-24 tab */
 #pane-n1124 { grid-area: main; min-width: 0; }
-#pane-n1124 .corelist .chip { margin: 0 6px 0 4px; vertical-align: 1px; }
-#pane-n1124 .f-bound, #pane-n1124 .f-thought { color: var(--ink-2); }
-#pane-n1124 .f-k { margin-right: .5em; }
+#pane-n1124 .corelist .chip, #pane-n1202 .corelist .chip { margin: 0 6px 0 4px; vertical-align: 1px; }
+#pane-n1124 .f-bound, #pane-n1124 .f-thought, #pane-n1202 .f-bound, #pane-n1202 .f-thought { color: var(--ink-2); }
+#pane-n1124 .f-k, #pane-n1202 .f-k { margin-right: .5em; }
 .n24-chart { overflow-x: auto; }
-#pane-n1124 .tex .katex { font-size: 1.04em; }
+#pane-n1124 .tex .katex, #pane-n1202 .tex .katex { font-size: 1.04em; }
 #pane-n1124 .svgm { white-space: nowrap; line-height: 1.2; font-family: inherit; }
 #pane-n1124 .svgm .katex { font-size: 1.1em; }
 #pane-n1124 .parthead { font-size: 1.35rem; margin: 2.2rem 0 .6rem; padding-top: 1rem; border-top: 2px solid var(--ink-4); }
@@ -574,7 +574,7 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 .n24-chart .n-svg { width: 100%; min-width: 560px; height: auto; display: block; }
 
 /* left-side contents for the 11-24 and 11-18 tabs, like the 11-11 tab (2026-12-02) */
-#pane-n1124, #pane-n1118 { display: contents; }
+#pane-n1202, #pane-n1124, #pane-n1118 { display: contents; }
 .pane-main { grid-area: main; min-width: 0; }
 .toc.side-toc li.f a { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .toc.side-toc li.f a .n { min-width: 2.6em; }
@@ -599,12 +599,146 @@ details.live-group[open] > summary { margin-bottom: 6px; }
   <h1><span lang="zh">RL 为什么是 lazy 的？</span><span lang="en">Why is RL lazy?</span></h1>
 </header>
 <div class="tabs" role="tablist" aria-label="Updates / 更新">
+<button type="button" role="tab" id="tab-n1202" aria-controls="pane-n1202" aria-selected="false" data-tab="n1202"><span lang="zh">12-02 组会</span><span lang="en">12-02 meeting</span></button>
 <button type="button" role="tab" id="tab-n1124" aria-controls="pane-n1124" aria-selected="true" data-tab="n1124"><span lang="zh">11-24 – 12-01</span><span lang="en">11-24 – 12-01</span></button>
 <button type="button" role="tab" id="tab-n1118" aria-controls="pane-n1118" aria-selected="false" data-tab="n1118"><span lang="zh">11-18 新结果</span><span lang="en">11-18 update</span></button>
 <button type="button" role="tab" id="tab-o1111" aria-controls="pane-o1111" aria-selected="false" data-tab="o1111"><span lang="zh">11-11 汇总</span><span lang="en">11-11 summary</span></button>
 </div>
+<div class="tabpane" id="pane-n1202" role="tabpanel" aria-labelledby="tab-n1202" hidden>
+<p class="statusline"><span class="chip s-weak"><span lang="zh">计划中：还没有启动实验</span><span lang="en">Planning: no experiment launched yet</span></span><span lang="zh">12-02 组会后整理</span><span lang="en">Written after the 12-02 meeting</span></p>
+<div class="n-body">
+<section id="m-notes" aria-labelledby="m-notes-h">
+<h2 id="m-notes-h"><span lang="zh">12-02 组会：linear 可以做什么</span><span lang="en">12-02 meeting: what the linear model can do</span></h2>
+<p class="lede" lang="zh">大部分 linear 的 idea 都是在说：linear 可以做 subspace decomposition，把一个 RL update 拆成有意义的子空间，并且看懂每个子空间是什么（semantic understanding of subspace decomposition）。</p>
+<p class="lede" lang="en">Most of the linear ideas say the same thing: the linear model allows subspace decomposition, splitting an RL update into meaningful subspaces, and the goal is to understand what each subspace means.</p>
+<ol class="corelist">
+<li><span lang="zh">Linear 可以用来做 credit assignment，可以看到哪些 token 上真的会涨点。</span><span lang="en">Linear can be used for credit assignment: we can see on which tokens accuracy actually comes from.</span></li>
+<li><span lang="zh">credit assignment-like 的 reward hacking（<a href="https://jiaxin-wen.github.io/blog/reward-hacking-propensity.html#rl-dynamics">Wen, Song, Chen 2026</a>）。</span><span lang="en">Credit-assignment-like analysis of reward hacking (<a href="https://jiaxin-wen.github.io/blog/reward-hacking-propensity.html#rl-dynamics">Wen, Song, Chen 2026</a>).</span></li>
+<li><span lang="zh">可以找出哪些 weight de⁠lta direction 是不影响 performance 的，可以找出有真 contribution 的方向；有研究 task 的 subspace，然后剩下的 direction 是 behavior 或者 noise；connect with length penalty。然后可以研究 Jacobian 的变化在 kernel 的 space 上是如何映射。</span><span lang="en">Find which weight-delta directions do not affect performance and which carry real contribution: a task subspace, with the remaining directions behaviour or noise; connect with a length penalty. Then study how the change of the Jacobian maps onto the kernel space.</span></li>
+<li><span lang="zh">Benchmark coverage（parallel overfit on each problem subset），不考虑 starting point 的加 weight de⁠lta（最高 − 最低）。</span><span lang="en">Benchmark coverage (parallel overfitting on each problem subset); adding weight deltas regardless of the starting point (highest − lowest).</span></li>
+<li><span lang="zh">Train–inference mismatch：score centering + linear model，score centering with fixed Jacobian；linear could be more off-policy?</span><span lang="en">Train–inference mismatch: score centering with the linear model, score centering with a fixed Jacobian; could linear tolerate more off-policy data?</span></li>
+<li><span lang="zh">Natural policy gradient：update 留在 Fisher 的前几个特征方向里（top Fisher eigenspace）。</span><span lang="en">Natural policy gradient: the update remains in the top Fisher eigenspace.</span></li>
+<li><span lang="zh">把 RL update 投影到 feature kernel 的特征空间上，把 real 和 linear 的差 <span class="tex" data-tex="\Delta">Δ</span> − δ 投影到 feature kernel 的特征空间上。如果 RL update 本身大多是低秩的，第 6 条自然成立。</span><span lang="en">Project the RL update onto the eigenspace of the feature kernel, and project the real–linear difference <span class="tex" data-tex="\Delta">Δ</span> − δ onto it. If the RL update itself is mostly low rank, point 6 holds naturally.</span></li>
+<li><span lang="zh">策略空间上的差别可能很吵（行为上的）；但 linear 在权重空间的变化可能更干净，直接指向任务空间。可以用 <span class="tex" data-tex="\theta _{0} + (\Delta">θ₀ + (Δ</span> − δ)。</span><span lang="en">Differences in policy space can be noisy (behavioural); the change in linear weight space may be cleaner and point straight into the task space. Study <span class="tex" data-tex="\theta _{0} + (\Delta">θ₀ + (Δ</span> − δ).</span></li>
+<li><span lang="zh">Model 越 sparse 越好 merge。</span><span lang="en">The sparser the update, the better it merges.</span></li>
+</ol>
+<h3><span lang="zh">第 2 条和 eNTK 的联系</span><span lang="en">How point 2 connects to the eNTK</span></h3>
+<p class="f-thought" lang="zh">第 2 条那篇 blog 的方法是梯度点积：每个训练 token 的分数 = 它的梯度和“hacking 的 REINFORCE 梯度”的内积，屏蔽分数最高的 1% token，Impossible LiveCodeBench 上的 hacking 从 71% 降到 0%。对 linear 模型，这个内积正好是 <span class="tex" data-tex="\theta _{0}">θ₀</span> 处的 eNTK 核乘上 advantage，而且是精确的，没有高阶项。所以 linear 把影响函数从近似变成精确的 credit assignment，这是第 1、2 条的共同方法。</p>
+<p class="f-thought" lang="en">The method in point 2's blog is a gradient dot product: each training token scores the inner product of its gradient with a REINFORCE gradient of hacking, and masking the top 1% of tokens takes hacking on Impossible LiveCodeBench from 71% to 0%. For the linear model this inner product is exactly the <span class="tex" data-tex="\theta _{0}">θ₀</span> eNTK kernel times the advantage, with no higher-order terms. The linear model turns the influence approximation into exact credit assignment, a method shared by points 1 and 2.</p>
+</section>
+<section id="m-plan" aria-labelledby="m-plan-h">
+<h2 id="m-plan-h"><span lang="zh">实验草案</span><span lang="en">Draft experiments</span></h2>
+<p class="f-what" lang="zh">每条写法和“进行中和计划中”一样：断言、预测、和之前结果的关系、实验，结果留空。C 编号指 11-24 – 12-01 tab 里的结果。</p>
+<p class="f-what" lang="en">Each item is written like the ongoing and planned items: claim, prediction, relation to earlier results, experiment, and an empty result. C numbers refer to the 11-24 – 12-01 tab.</p>
+<section class="finding plan" id="e1" aria-labelledby="e1-h">
+<div class="fhead"><span class="fn">E1</span><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
+<h3 id="e1-h"><span lang="zh">（第 8 条）real 里 linear 没有的那部分 <span class="tex" data-tex="\Delta">Δ</span> − δ 只改变行为，不涨分</span><span lang="en">(Point 8) The part of real's update that linear lacks, <span class="tex" data-tex="\Delta">Δ</span> − δ, changes behaviour, not accuracy</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b><span class="tex" data-tex="\theta _{0} + (\Delta">θ₀ + (Δ</span> − δ) 的准确率离 <span class="tex" data-tex="\theta _{0}">θ₀</span> 不到 real 提升的三分之一；post-trained 上它的函数变化很小，Base 上它主要改变回答长度和格式。否定条件：它的准确率提升超过 real 提升的一半。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b><span class="tex" data-tex="\theta _{0} + (\Delta">θ₀ + (Δ</span> − δ) stays within a third of real's gain of <span class="tex" data-tex="\theta _{0}">θ₀</span>'s accuracy; on post-trained its function change is small, on Base it mainly changes answer length and format. Falsified if it gains more than half of real's gain.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>C8：post-trained 的 real 几乎是线性的（capture 0.78–0.99），Base 不是；C10：离开线性区的 update 放大会掉分。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>C8: post-trained real is nearly linear (capture 0.78–0.99), Base is not; C10: updates that left the linear regime lose when scaled.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>只用现有 checkpoint：post-trained 和 Base 0.6B，两个 seed，update 500，在真网络里评测 <span class="tex" data-tex="\theta _{0} + (\Delta">θ₀ + (Δ</span> − δ)，MATH-500 整套题，读准确率、长度、截断率和函数向量。约 8 个评测格子。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Existing checkpoints only: post-trained and Base 0.6B, two seeds, update 500; evaluate <span class="tex" data-tex="\theta _{0} + (\Delta">θ₀ + (Δ</span> − δ) in the network on the whole MATH-500 set, reading accuracy, length, truncation and the function vector. About 8 eval cells.</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+<section class="finding plan" id="e2" aria-labelledby="e2-h">
+<div class="fhead"><span class="fn">E2</span><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
+<h3 id="e2-h"><span lang="zh">（第 3、6、7 条）RL 的 update 集中在核的前几十个特征方向里，涨分来自这里，其余方向是行为或噪声</span><span lang="en">(Points 3, 6, 7) RL's update sits in the top few dozen eigendirections of the kernel; the gain comes from there, the rest is behaviour or noise</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>在参考解的 token 上，<span class="tex" data-tex="\Delta">Δ</span> 的函数变化有 80% 以上落在核 K = J₀J₀ᵀ 的前 64 个特征方向里，随机方向远少于此；只留前 k 维的 <span class="tex" data-tex="\theta _{0}">θ₀</span> + P<sub>k</sub><span class="tex" data-tex="\Delta">Δ</span> 保住大部分涨分，只留其余部分的 <span class="tex" data-tex="\theta _{0}">θ₀</span> + (I − P<sub>k</sub>)<span class="tex" data-tex="\Delta">Δ</span> 不涨分；<span class="tex" data-tex="\Delta">Δ</span> − δ 落在核的尾部。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>On the reference-solution tokens, over 80% of <span class="tex" data-tex="\Delta">Δ</span>'s function change falls in the top 64 eigendirections of the kernel K = J₀J₀ᵀ, a random direction far less; <span class="tex" data-tex="\theta _{0}">θ₀</span> + P<sub>k</sub><span class="tex" data-tex="\Delta">Δ</span> (top k only) keeps most of the gain, <span class="tex" data-tex="\theta _{0}">θ₀</span> + (I − P<sub>k</sub>)<span class="tex" data-tex="\Delta">Δ</span> (the rest) gains nothing; <span class="tex" data-tex="\Delta">Δ</span> − δ sits in the kernel's tail.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>C12：eNTK 在 <span class="tex" data-tex="\theta _{0}">θ₀</span> 处就看得出哪些 update 是同一个函数；C11：同样大小的随机方向几乎不动函数。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>C12: the <span class="tex" data-tex="\theta _{0}">θ₀</span> eNTK already sees which updates are the same function; C11: a random direction of the same size barely moves the function.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>新写一段 Lanczos（只用现有的 JVP/VJP），在 48 道参考解（10,656 个 token）上求 K 的前 k 个特征方向（k = 16 到 1,024）；量 <span class="tex" data-tex="\Delta">Δ</span>、δ、<span class="tex" data-tex="\Delta">Δ</span> − δ、两个 seed 之差和随机方向落在前 k 维里的比例，再评测 <span class="tex" data-tex="\theta _{0}">θ₀</span> + P<sub>k</sub><span class="tex" data-tex="\Delta">Δ</span> 和 <span class="tex" data-tex="\theta _{0}">θ₀</span> + (I − P<sub>k</sub>)<span class="tex" data-tex="\Delta">Δ</span>。每个 run 约 1 GPU 小时，加约 16 个评测格子。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>New Lanczos code (existing JVP/VJP only) for the top-k eigendirections of K on the 48 reference solutions (10,656 tokens), k = 16 to 1,024; measure the share of <span class="tex" data-tex="\Delta">Δ</span>, δ, <span class="tex" data-tex="\Delta">Δ</span> − δ, the seed difference and a random direction in the top k; then evaluate <span class="tex" data-tex="\theta _{0}">θ₀</span> + P<sub>k</sub><span class="tex" data-tex="\Delta">Δ</span> and <span class="tex" data-tex="\theta _{0}">θ₀</span> + (I − P<sub>k</sub>)<span class="tex" data-tex="\Delta">Δ</span>. About 1 GPU-hour per run plus about 16 eval cells.</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+<section class="finding plan" id="e3" aria-labelledby="e3-h">
+<div class="fhead"><span class="fn">E3</span><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
+<h3 id="e3-h"><span lang="zh">（第 9 条）update 越稀疏、两个 update 重叠越少，合并越好</span><span lang="en">(Point 9) The sparser two updates are and the less they overlap, the better they merge</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>每个张量只留幅值前 5–20% 的坐标后，数学 + 代码相加的保留率不变或变好；4 个 worker 的合并在放大时（w = 1）崩得更少。否定条件：稀疏化后保留率下降超过 5 点。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>Keeping the top 5–20% of coordinates per tensor leaves math + code addition retention unchanged or better, and 4-worker merges break less when scaled (w = 1). Falsified if retention drops by more than 5 points.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>C2：数学 + 代码相加两边保留 0.94–1.06；C4：放大的合并 real 崩得多；C3：两个 update 在权重里几乎正交。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>C2: math + code addition keeps 0.94–1.06 of each gain; C4: scaled merges break real more; C3: the two updates are nearly orthogonal in weights.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>给 gpu_compose 加稀疏化选项（幅值前 p%，或 DARE 式随机丢弃再放大，p = 1、5、20%），在 C2 的对和 C4 的 worker 上评测，real 和 linear 都做。约 20 个评测格子。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Add sparsification to gpu_compose (top p% by magnitude, or DARE-style drop and rescale, p = 1, 5, 20%); evaluate on C2's pairs and C4's workers, real and linear. About 20 eval cells.</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+<section class="finding plan" id="e4" aria-labelledby="e4-h">
+<div class="fhead"><span class="fn">E4</span><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
+<h3 id="e4-h"><span lang="zh">（第 1、2 条）用 <span class="tex" data-tex="\theta _{0}">θ₀</span> 处的核给训练 token 打分，能找出真正带来涨分的少数 token</span><span lang="en">(Points 1, 2) Scoring training tokens with the <span class="tex" data-tex="\theta _{0}">θ₀</span> kernel finds the few tokens that bring the gain</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>训练时屏蔽核打分最高的 10% token，涨分减少一半以上；只用这 10% 训练，保住大部分涨分；核打分比只按熵挑 token 更准。对 post-trained 的 real 同样成立。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>Masking the top 10% of tokens by kernel score in training removes more than half of the gain; training on that 10% alone keeps most of it; the kernel score beats an entropy-only choice. The same holds for post-trained real.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>之前的分析：69–87% 的 KL 落在 10% 的高熵分叉位置上；C8：post-trained 的 real 几乎线性，所以 linear 的打分应该对 real 也有效。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>Earlier analysis: 69–87% of the KL sits at 10% of positions, the high-entropy forks; C8: post-trained real is nearly linear, so linear's scores should carry over to real.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>token 分数 s<sub>t</sub> = advantage × 核(训练 token, 验证集 reward 梯度)；训练时按分数屏蔽或只保留 token（加一组按熵挑的对照），post-trained 0.6B，real 和 linear，两个 seed，300 步。约 8–12 个 run。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Token score s<sub>t</sub> = advantage × kernel(training token, validation reward gradient); mask or keep tokens by score in training (plus an entropy-only control), post-trained 0.6B, real and linear, two seeds, 300 updates. About 8–12 runs.</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+<section class="finding plan" id="e5" aria-labelledby="e5-h">
+<div class="fhead"><span class="fn">E5</span><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
+<h3 id="e5-h"><span lang="zh">（第 3 条）length penalty 学到的是一个单独的行为方向，可以从 update 里减掉</span><span lang="en">(Point 3) A length penalty learns a separate behaviour direction that can be subtracted from an update</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b><span class="tex" data-tex="\Delta">Δ</span><sub>len</sub> − <span class="tex" data-tex="\Delta">Δ</span> 主要落在 E2 的尾部方向；从 <span class="tex" data-tex="\Delta">Δ</span> 里减去它，回答变短，准确率变化不到 1.5 点。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b><span class="tex" data-tex="\Delta">Δ</span><sub>len</sub> − <span class="tex" data-tex="\Delta">Δ</span> falls mainly in E2's tail directions; subtracting it from <span class="tex" data-tex="\Delta">Δ</span> shortens answers and changes accuracy by less than 1.5 points.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>C1：减去一个任务的 update 会删掉那项能力；C10：放大后的掉分有一部分是回答变长被截断。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>C1: subtracting a task's update removes that skill; C10: part of the loss under scaling is longer answers hitting the cap.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>同样的数据加 length penalty 训练，real 和 linear 各两个 seed；投影到 E2 的特征方向上，再做减法评测。约 4 个 run 加评测格子。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Train on the same data with a length penalty, real and linear, two seeds each; project onto E2's eigendirections and evaluate the subtraction. About 4 runs plus eval cells.</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+<section class="finding plan" id="e6" aria-labelledby="e6-h">
+<div class="fhead"><span class="fn">E6</span><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
+<h3 id="e6-h"><span lang="zh">（第 5 条）linear 比 real 更耐 off-policy 的数据</span><span lang="en">(Point 5) Linear tolerates off-policy data better than real</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>sampler 落后 learner 8 步时，linear 的准确率掉得比 real 少；理由：linear 的 score 是 J₀ᵀ(e<sub>y</sub> − p)，特征 J₀ 固定，只有居中项 p 在变。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>With the sampler 8 updates behind the learner, linear loses less accuracy than real; the reason: linear's score is J₀ᵀ(e<sub>y</sub> − p), with fixed features J₀ and only the centering term p changing.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>之前 bf16 的 linear sampler 在 |δ| 变大后偏离 learner；P8：精度改变不影响结果。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>Earlier, a bf16 linear sampler drifted from the learner as |δ| grew; P8: the precision change does not change results.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>sampler 落后 learner k = 0、2、8 步，KodCode，real 和 linear，300 步。约 6–8 个 run。“score centering”的具体意思待澄清。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Sampler lag k = 0, 2, 8 updates, KodCode, real and linear, 300 updates. About 6–8 runs. The exact meaning of “score centering” is to be clarified.</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+<section class="finding plan" id="e7" aria-labelledby="e7-h">
+<div class="fhead"><span class="fn">E7</span><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
+<h3 id="e7-h"><span lang="zh">（第 4 条）在不同题目子集上各自过拟合，再把 update 加起来，覆盖的题比任何一个 worker 都多</span><span lang="en">(Point 4) Overfitting separate workers on problem subsets and adding their updates covers more problems than any one worker</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>合并后能解的题接近各 worker 能解的题的并集；linear 比 real 更接近。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>The merge solves close to the union of what the workers solve; linear comes closer than real.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>C4：worker 的平均追平完整 batch；C2：不同领域的 update 相加互不干扰。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>C4: the workers' average matches the full batch; C2: updates from different domains add without interfering.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>把题集按主题或难度切成 K 份，每个 worker 在自己那份上训练到过拟合，合并后读覆盖率。“最高 − 最低”的具体意思待澄清。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>Split a problem set into K parts by topic or difficulty, train each worker to overfit its part, read the merge's coverage. The exact meaning of “highest − lowest” is to be clarified.</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+<section class="finding plan" id="e8" aria-labelledby="e8-h">
+<div class="fhead"><span class="fn">E8</span><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
+<h3 id="e8-h"><span lang="zh">（第 2 条）在一个会被 hack 的任务上，用核找出导致 hacking 的 token 和方向，去掉它们能去掉 hacking 又保留正常涨分</span><span lang="en">(Point 2) On a hackable task, the kernel finds the tokens and directions behind hacking; removing them removes hacking and keeps the honest gain</span></h3>
+<p class="f-what" lang="zh"><b class="f-k">预测</b>real 和 linear 都会 hack；按 E4 的方法屏蔽核打分最高的 token，或从 update 里减去 hacking 方向，hacking 率降一半以上，正常准确率变化不到 2 点。</p>
+<p class="f-what" lang="en"><b class="f-k">Prediction</b>Both real and linear hack; masking the top kernel-scored tokens as in E4, or subtracting the hacking direction from the update, halves the hacking rate while honest accuracy changes by less than 2 points.</p>
+<p class="f-thought" lang="zh"><b class="f-k">和之前的结果</b>原计划的第二项（用 eNTK 解释 reward hacking）；C1：减去一个 update 会删掉对应能力。</p>
+<p class="f-thought" lang="en"><b class="f-k">Earlier results</b>The project's second aim (eNTK interpretability for reward hacking); C1: subtracting an update removes its skill.</p>
+<p class="f-data" lang="zh"><b class="f-k">实验</b>先找一个 0.6B–1.5B 会 hack 的任务（例如 grader 有格式漏洞，或代码题能改测试）；blog 的 Impossible LiveCodeBench 对 0.6B 可能太难。</p>
+<p class="f-data" lang="en"><b class="f-k">Experiment</b>First find a task where 0.6B–1.5B hacks (a grader with a format loophole, or code problems whose tests can be edited); the blog's Impossible LiveCodeBench may be too hard for 0.6B.</p>
+<p class="f-bound" lang="zh"><b class="f-k">结果</b>（结果出来后填在这里。）</p>
+<p class="f-bound" lang="en"><b class="f-k">Result</b>(The result goes here when it is in.)</p>
+</section>
+</section>
+<section id="m-q" aria-labelledby="m-q-h">
+<h2 id="m-q-h"><span lang="zh">要讨论的</span><span lang="en">To discuss</span></h2>
+<ol>
+<li><span lang="zh">第 4 条的“最高 − 最低”指什么？</span><span lang="en">What does “highest − lowest” in point 4 mean?</span></li>
+<li><span lang="zh">第 5 条的“score centering”指什么？</span><span lang="en">What does “score centering” in point 5 mean?</span></li>
+<li><span lang="zh">先做哪几个？Claude 的建议：先 E1、E2（只用现有 checkpoint，直接回答 linear 能不能做子空间分解），再 E4（credit assignment 和 reward hacking 的共同方法）。</span><span lang="en">Which first? Claude suggests E1 and E2 (existing checkpoints only; they answer directly whether linear can decompose an update), then E4 (the method shared by credit assignment and reward hacking).</span></li>
+</ol>
+</section>
+</div>
+</div>
 <div class="tabpane" id="pane-n1124" role="tabpanel" aria-labelledby="tab-n1124">
-<p class="statusline"><span class="chip s-interim"><span lang="zh">中期：NuminaMath 上的并行 RL 还在算</span><span lang="en">Interim: parallel RL on NuminaMath still running</span></span><span lang="zh">数字读到 12-02 18:15 PST</span><span lang="en">Numbers read 12-02 18:15 PST</span> · <a href="#c-plan"><span lang="zh">进行中和计划中的实验</span><span lang="en">ongoing and planned experiments</span></a></p>
+<p class="statusline"><span class="chip s-interim"><span lang="zh">中期：NuminaMath 上的并行 RL 还在算</span><span lang="en">Interim: parallel RL on NuminaMath still running</span></span><span lang="zh">数字读到 12-02 20:44 PST</span><span lang="en">Numbers read 12-02 20:44 PST</span> · <a href="#c-plan"><span lang="zh">进行中和计划中的实验</span><span lang="en">ongoing and planned experiments</span></a></p>
 <div class="n-body">
 <section id="c-summary" aria-labelledby="c-summary-h">
 <h2 id="c-summary-h"><span lang="zh">11-24 – 12-01：RL update 的组合，和并行 RL</span><span lang="en">11-24 – 12-01: composing RL updates, and parallel RL</span></h2>
@@ -6411,7 +6545,7 @@ details.live-group[open] > summary { margin-bottom: 6px; }
     l.appendChild(a); return l;
   }
   function build() {
-    ['pane-n1124', 'pane-n1118'].forEach(function (pid) {
+    ['pane-n1202', 'pane-n1124', 'pane-n1118'].forEach(function (pid) {
       var pane = document.getElementById(pid);
       if (!pane || pane.querySelector('nav.side-toc')) return;
       var main = document.createElement('div'); main.className = 'pane-main';
