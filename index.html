@@ -573,16 +573,12 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 #pane-n1124 .corelist > li.partli > ol { margin-top: .3rem; }
 .n24-chart .n-svg { width: 100%; min-width: 560px; height: auto; display: block; }
 
-/* per-tab contents and back-to-top (2026-12-02) */
-.tab-toc { border: 1px solid var(--grid); border-radius: 8px; padding: .7rem 1.1rem .8rem; margin: 1rem 0 1.6rem; background: var(--surface); }
-.tab-toc > b { display: block; margin-bottom: .35rem; }
-.tab-toc ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2rem; }
-.tab-toc li { break-inside: avoid; margin: .12rem 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tab-toc li.h { font-weight: 600; margin-top: .45rem; }
-.tab-toc a { text-decoration: none; color: var(--ink-2); }
-.tab-toc a:hover { color: var(--ink); text-decoration: underline; }
-.tab-toc .tid { display: inline-block; min-width: 2.6em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-@media (max-width: 760px) { .tab-toc ol { columns: 1; } }
+/* left-side contents for the 11-24 and 11-18 tabs, like the 11-11 tab (2026-12-02) */
+#pane-n1124, #pane-n1118 { display: contents; }
+.pane-main { grid-area: main; min-width: 0; }
+.toc.side-toc li.f a { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.toc.side-toc li.f a .n { min-width: 2.6em; }
+.toc.side-toc li.f a .katex { font-size: 1em; }
 #to-top { position: fixed; right: 24px; bottom: 24px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--grid); background: var(--surface);
   color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.15); cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 50; padding: 0; }
 #to-top.show { display: flex; }
@@ -608,7 +604,7 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 <button type="button" role="tab" id="tab-o1111" aria-controls="pane-o1111" aria-selected="false" data-tab="o1111"><span lang="zh">11-11 汇总</span><span lang="en">11-11 summary</span></button>
 </div>
 <div class="tabpane" id="pane-n1124" role="tabpanel" aria-labelledby="tab-n1124">
-<p class="statusline"><span class="chip s-interim"><span lang="zh">中期：NuminaMath 上的并行 RL 还在算</span><span lang="en">Interim: parallel RL on NuminaMath still running</span></span><span lang="zh">数字读到 12-02 17:15 PST</span><span lang="en">Numbers read 12-02 17:15 PST</span> · <a href="#c-plan"><span lang="zh">进行中和计划中的实验</span><span lang="en">ongoing and planned experiments</span></a></p>
+<p class="statusline"><span class="chip s-interim"><span lang="zh">中期：NuminaMath 上的并行 RL 还在算</span><span lang="en">Interim: parallel RL on NuminaMath still running</span></span><span lang="zh">数字读到 12-02 17:30 PST</span><span lang="en">Numbers read 12-02 17:30 PST</span> · <a href="#c-plan"><span lang="zh">进行中和计划中的实验</span><span lang="en">ongoing and planned experiments</span></a></p>
 <div class="n-body">
 <section id="c-summary" aria-labelledby="c-summary-h">
 <h2 id="c-summary-h"><span lang="zh">11-24 – 12-01：RL update 的组合，和并行 RL</span><span lang="en">11-24 – 12-01: composing RL updates, and parallel RL</span></h2>
@@ -6306,33 +6302,38 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 <button id="to-top" type="button" aria-label="Back to top" title="Back to top"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script>
 (function () {
+  function li(cls, href, num, html, title) {
+    var l = document.createElement('li'); if (cls) l.className = cls;
+    var a = document.createElement('a'); a.href = '#' + href; if (title) a.title = title;
+    a.innerHTML = '<span class="n"' + (num ? '' : ' aria-hidden="true"') + '>' + (num || '•') + '</span>' + html;
+    l.appendChild(a); return l;
+  }
   function build() {
-    document.querySelectorAll('.tabpane').forEach(function (pane) {
-      if (pane.querySelector('.tab-toc')) return;
-      var items = [];
-      pane.querySelectorAll('h2[id], section.finding').forEach(function (el) {
-        if (el.tagName === 'H2') {
-          if (el.closest('section.finding')) return;
-          items.push({h: true, id: el.id, html: el.innerHTML});
-        } else {
-          var h = el.querySelector('h3'); if (!h || !el.id) return;
-          var fn = el.querySelector('.fn');
-          items.push({h: false, id: el.id, tid: fn ? fn.textContent : '', html: h.innerHTML});
-        }
+    ['pane-n1124', 'pane-n1118'].forEach(function (pid) {
+      var pane = document.getElementById(pid);
+      if (!pane || pane.querySelector('nav.side-toc')) return;
+      var main = document.createElement('div'); main.className = 'pane-main';
+      while (pane.firstChild) main.appendChild(pane.firstChild);
+      var nav = document.createElement('nav'); nav.className = 'toc side-toc'; nav.setAttribute('aria-label', 'Contents / 目录');
+      nav.innerHTML = '<h2><span lang="zh">目录</span><span lang="en">Contents</span></h2>';
+      var top = document.createElement('ol'); nav.appendChild(top);
+      main.querySelectorAll('h2[id]').forEach(function (h) {
+        if (h.closest('section.finding')) return;
+        var sec = h.closest('section') || h.parentElement;
+        var item = li('', h.id, '', h.innerHTML);
+        var sub = document.createElement('ol');
+        sec.querySelectorAll('h3.parthead, section.finding').forEach(function (el) {
+          if (el.matches('h3.parthead')) {
+            var g = document.createElement('li'); g.className = 'toc-g'; g.innerHTML = el.innerHTML; sub.appendChild(g); return;
+          }
+          var h3 = el.querySelector('h3'); var fn = el.querySelector('.fn');
+          if (!h3 || !el.id) return;
+          sub.appendChild(li('f', el.id, fn ? fn.textContent : '', h3.innerHTML, h3.textContent.trim()));
+        });
+        if (sub.children.length) item.appendChild(sub);
+        top.appendChild(item);
       });
-      if (items.length < 3) return;
-      var nav = document.createElement('nav'); nav.className = 'tab-toc';
-      var t = document.createElement('b'); t.innerHTML = '<span lang="zh">目录</span><span lang="en">Contents</span>'; nav.appendChild(t);
-      var ol = document.createElement('ol');
-      items.forEach(function (it) {
-        var li = document.createElement('li'); if (it.h) li.className = 'h';
-        var a = document.createElement('a'); a.href = '#' + it.id;
-        a.innerHTML = (it.tid ? '<span class="tid">' + it.tid + '</span>' : '') + it.html;
-        li.appendChild(a); ol.appendChild(li);
-      });
-      nav.appendChild(ol);
-      var after = pane.querySelector('.statusline');
-      if (after) after.insertAdjacentElement('afterend', nav); else pane.insertBefore(nav, pane.firstElementChild);
+      pane.appendChild(nav); pane.appendChild(main);
     });
     var b = document.getElementById('to-top');
     if (b) {
