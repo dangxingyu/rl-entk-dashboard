@@ -574,7 +574,13 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 .n24-chart .n-svg { width: 100%; min-width: 560px; height: auto; display: block; }
 
 /* left-side contents for the 11-24 and 11-18 tabs, like the 11-11 tab (2026-12-02) */
-#pane-n1202, #pane-n1124, #pane-n1118 { display: contents; }
+#pane-ideas, #pane-n1202, #pane-n1124, #pane-n1118 { display: contents; }
+table.idealist { width: 100%; border-collapse: collapse; margin: 18px 0 8px; font-size: 16px; line-height: 1.5; }
+table.idealist th { text-align: left; font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--ink-4); }
+table.idealist td { vertical-align: top; padding: 10px; border-bottom: 1px solid var(--rule, rgba(127,127,127,.25)); }
+table.idealist td.il-id { white-space: nowrap; font-weight: 600; }
+table.idealist th:first-child { white-space: nowrap; }
+table.idealist td:nth-child(3) { white-space: nowrap; }
 .pane-main { grid-area: main; min-width: 0; }
 .toc.side-toc li.f a { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .toc.side-toc li.f a .n { min-width: 2.6em; }
@@ -599,10 +605,37 @@ details.live-group[open] > summary { margin-bottom: 6px; }
   <h1><span lang="zh">RL 为什么是 lazy 的？</span><span lang="en">Why is RL lazy?</span></h1>
 </header>
 <div class="tabs" role="tablist" aria-label="Updates / 更新">
+<button type="button" role="tab" id="tab-ideas" aria-controls="pane-ideas" aria-selected="false" data-tab="ideas"><span lang="zh">想法列表</span><span lang="en">Idea list</span></button>
 <button type="button" role="tab" id="tab-n1202" aria-controls="pane-n1202" aria-selected="false" data-tab="n1202"><span lang="zh">12-02 组会</span><span lang="en">12-02 meeting</span></button>
 <button type="button" role="tab" id="tab-n1124" aria-controls="pane-n1124" aria-selected="true" data-tab="n1124"><span lang="zh">11-24 – 12-01</span><span lang="en">11-24 – 12-01</span></button>
 <button type="button" role="tab" id="tab-n1118" aria-controls="pane-n1118" aria-selected="false" data-tab="n1118"><span lang="zh">11-18 新结果</span><span lang="en">11-18 update</span></button>
 <button type="button" role="tab" id="tab-o1111" aria-controls="pane-o1111" aria-selected="false" data-tab="o1111"><span lang="zh">11-11 汇总</span><span lang="en">11-11 summary</span></button>
+</div>
+<div class="tabpane" id="pane-ideas" role="tabpanel" aria-labelledby="tab-ideas" hidden>
+<p class="statusline"><span class="chip s-interim"><span lang="zh">暂停提交</span><span lang="en">Submissions paused</span></span><span lang="zh">12-07 14:49 起，因为 Marin 遭到网络攻击，所有 agent 停止提交；已经在集群上的评测照常，新的提交等恢复。</span><span lang="en">From 12-07 14:49, Marin is under a cyber attack and every agent stopped submitting; evaluations already on the cluster carry on, new submissions wait for recovery.</span></p>
+<div class="n-body">
+<section id="il" aria-labelledby="il-h">
+<h2 id="il-h"><span lang="zh">想法列表</span><span lang="en">Idea list</span></h2>
+<p class="f-what" lang="zh">所有还没有结论的想法都列在这里：谁提的、什么时候、现在到哪一步。编号点开是完整的断言、预测和实验设计。新想法由 Claude 随时加进来。</p>
+<p class="f-what" lang="en">Every idea without a conclusion yet is listed here: who raised it, when, and where it stands. The number links to the full claim, prediction and design. Claude adds new ideas as they come.</p>
+<table class="idealist"><thead><tr><th><span lang="zh">编号</span><span lang="en">Id</span></th><th><span lang="zh">想法</span><span lang="en">Idea</span></th><th><span lang="zh">来源</span><span lang="en">Source</span></th><th><span lang="zh">状态</span><span lang="en">Status</span></th></tr></thead>
+<tbody>
+<tr><td class="il-id"><a href="#e11">E11</a></td><td><span lang="zh">行为编辑：在 linear 空间里调 effort / CoT 两个 update 的系数，直接控制行为</span><span lang="en">Behavioural editing: tune the coefficients of effort / CoT updates in linear space to control behaviour</span></td><td><span lang="zh">12-02 组会第 12 条</span><span lang="en">12-02 meeting, point 12</span></td><td><span class="chip s-weak"><span lang="zh">已批准</span><span lang="en">approved</span></span> <span lang="zh">effort 对（P26）和 CoT 对（P33）已批准，提交前暂停</span><span lang="en">effort pair (P26) and CoT pair (P33) approved; paused before submission</span></td></tr>
+<tr><td class="il-id"><a href="#e1">E1</a></td><td><span lang="zh">real 比 linear 多出的 <span class="tex" data-tex="\Delta">Δ</span> − δ 只改行为、不涨分</span><span lang="en">Real's extra <span class="tex" data-tex="\Delta">Δ</span> − δ changes behaviour, not accuracy</span></td><td><span lang="zh">12-02 组会第 8 条</span><span lang="en">12-02 meeting, point 8</span></td><td><span class="chip s-interim"><span lang="zh">进行中</span><span lang="en">running</span></span> <span lang="zh">P22，评测已提交，部分结果已落盘</span><span lang="en">P22; evaluations submitted, partly in</span></td></tr>
+<tr><td class="il-id"><a href="#e2">E2</a></td><td><span lang="zh">RL 的 update 集中在 Fisher / 核的前几十个方向</span><span lang="en">RL's update lives in the top few dozen Fisher / kernel directions</span></td><td><span lang="zh">12-02 组会第 3、6、7 条</span><span lang="en">12-02 meeting, points 3, 6, 7</span></td><td><span class="chip s-interim"><span lang="zh">进行中</span><span lang="en">running</span></span> <span lang="zh">P23，已提交</span><span lang="en">P23; submitted</span></td></tr>
+<tr><td class="il-id"><a href="#e3">E3</a></td><td><span lang="zh">越稀疏、重叠越少的 update 合并越好</span><span lang="en">Sparser, less overlapping updates merge better</span></td><td><span lang="zh">12-02 组会第 9 条</span><span lang="en">12-02 meeting, point 9</span></td><td><span class="chip s-interim"><span lang="zh">进行中</span><span lang="en">running</span></span> <span lang="zh">P27，第一批评测已提交</span><span lang="en">P27; first evaluation wave submitted</span></td></tr>
+<tr><td class="il-id"><a href="#e4">E4</a></td><td><span lang="zh">用 <span class="tex" data-tex="\theta _{0}">θ₀</span> 的核给训练 token 打分，找出真正带来涨分的 token</span><span lang="en">Score training tokens with the <span class="tex" data-tex="\theta _{0}">θ₀</span> kernel to find the ones behind the gain</span></td><td><span lang="zh">12-02 组会第 1、2 条</span><span lang="en">12-02 meeting, points 1, 2</span></td><td><span class="chip s-interim"><span lang="zh">进行中</span><span lang="en">running</span></span> <span lang="zh">P25，只跑第一步“门”</span><span lang="en">P25; only the gate is running</span></td></tr>
+<tr><td class="il-id"><a href="#e5">E5</a></td><td><span lang="zh">length penalty 学到一个跨任务可用的长度方向</span><span lang="en">A length penalty learns a length direction that transfers across tasks</span></td><td><span lang="zh">12-02 组会第 3 条</span><span lang="en">12-02 meeting, point 3</span></td><td><span class="chip s-weak"><span lang="zh">已批准</span><span lang="en">approved</span></span> <span lang="zh">P28，已批准，提交前暂停</span><span lang="en">P28; approved, paused before submission</span></td></tr>
+<tr><td class="il-id"><a href="#e6">E6</a></td><td><span lang="zh">linear 比 real 更耐 off-policy 的数据（score centering）</span><span lang="en">Linear tolerates off-policy data better than real (score centering)</span></td><td><span lang="zh">12-02 组会第 5 条</span><span lang="en">12-02 meeting, point 5</span></td><td><span class="chip s-weak"><span lang="zh">已批准</span><span lang="en">approved</span></span> <span lang="zh">P31 第一阶段已批准，提交前暂停</span><span lang="en">P31 phase 1 approved; paused before submission</span></td></tr>
+<tr><td class="il-id"><a href="#e7">E7</a></td><td><span lang="zh">最好减最差的 checkpoint 加到 <span class="tex" data-tex="\theta _{0}">θ₀</span> 上；主题专家合并</span><span lang="en">Best-minus-worst checkpoint added to <span class="tex" data-tex="\theta _{0}">θ₀</span>; merging topic specialists</span></td><td><span lang="zh">12-02 组会第 4 条</span><span lang="en">12-02 meeting, point 4</span></td><td><span class="chip s-interim"><span lang="zh">进行中</span><span lang="en">running</span></span> <span lang="zh">第一步 P24 已提交；第二步 P29 已批准</span><span lang="en">step 1 (P24) submitted; step 2 (P29) approved</span></td></tr>
+<tr><td class="il-id"><a href="#e8">E8</a></td><td><span lang="zh">在会被 hack 的任务上，用核找出导致 hacking 的 token 和方向</span><span lang="en">On a hackable task, use the kernel to find the tokens and directions behind hacking</span></td><td><span lang="zh">12-02 组会第 2 条</span><span lang="en">12-02 meeting, point 2</span></td><td><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span> <span lang="zh">等 E4 的门通过</span><span lang="en">waits for the E4 gate</span></td></tr>
+<tr><td class="il-id"><a href="#e9">E9</a></td><td><span lang="zh">在 eNTK 特征上回归 advantage，直接得到一个 linear policy</span><span lang="en">Regress the advantage on eNTK features to get a linear policy directly</span></td><td><span lang="zh">12-02 组会第 10 条</span><span lang="en">12-02 meeting, point 10</span></td><td><span class="chip s-weak"><span lang="zh">已批准</span><span lang="en">approved</span></span> <span lang="zh">P30，已批准，提交前暂停</span><span lang="en">P30; approved, paused before submission</span></td></tr>
+<tr><td class="il-id"><a href="#e10">E10</a></td><td><span lang="zh">off-policy 的错误回答对 linear 有用，对 real 用处小或有害</span><span lang="en">Off-policy wrong answers help linear and help real little or hurt it</span></td><td><span lang="zh">12-02 组会第 11 条</span><span lang="en">12-02 meeting, point 11</span></td><td><span class="chip s-weak"><span lang="zh">已批准</span><span lang="en">approved</span></span> <span lang="zh">P31 第一阶段已批准，提交前暂停</span><span lang="en">P31 phase 1 approved; paused before submission</span></td></tr>
+<tr><td class="il-id"><a href="#e12">E12</a></td><td><span lang="zh">SFT 不如 RL 线性，所以 SFT 的 checkpoint 合并更差；决定合并好坏的是线性程度</span><span lang="en">SFT is less linear than RL, so SFT checkpoints merge worse; linearity decides how well a merge works</span></td><td><span lang="zh">Danny，12-07</span><span lang="en">Danny, 12-07</span></td><td><span class="chip s-weak"><span lang="zh">计划中</span><span lang="en">planned</span></span> <span lang="zh">设计已写好，Marin 恢复后启动</span><span lang="en">designed; launches when Marin is back</span></td></tr>
+<tr><td class="il-id">P32</td><td><span lang="zh">4B 降学习率 2.6 倍，让每步走的距离和 0.6B 一样，再比线性程度</span><span lang="en">4B at 2.6× lower learning rate, so each update moves as far as 0.6B's, then compare linearity</span></td><td><span lang="zh">P21 的后续，12-06</span><span lang="en">Follow-up to P21, 12-06</span></td><td><span class="chip s-weak"><span lang="zh">已批准</span><span lang="en">approved</span></span> <span lang="zh">已批准，提交前暂停</span><span lang="en">approved; paused before submission</span></td></tr>
+</tbody></table>
+</section>
+</div>
 </div>
 <div class="tabpane" id="pane-n1202" role="tabpanel" aria-labelledby="tab-n1202" hidden>
 <p class="statusline"><span class="chip s-interim"><span lang="zh">实验进行中</span><span lang="en">Experiments running</span></span><span lang="zh">12-07 起全部批准；第一批在跑，训练类实验按 seed 0 先行。另有 4B 降学习率的跟进（P32，学习率除以 2.6，让每步走的距离和 0.6B 一样）。</span><span lang="en">All approved from 12-07; the first batch is running, and training items start with seed 0. Also a 4B follow-up at 2.6× lower learning rate so each update moves as far as 0.6B's (P32).</span></p>
@@ -792,7 +825,7 @@ details.live-group[open] > summary { margin-bottom: 6px; }
 </div>
 </div>
 <div class="tabpane" id="pane-n1124" role="tabpanel" aria-labelledby="tab-n1124">
-<p class="statusline"><span class="chip s-interim"><span lang="zh">中期：NuminaMath 上的并行 RL 还在算</span><span lang="en">Interim: parallel RL on NuminaMath still running</span></span><span lang="zh">数字读到 12-07 21:33 PST</span><span lang="en">Numbers read 12-07 21:33 PST</span> · <a href="#c-plan"><span lang="zh">进行中和计划中的实验</span><span lang="en">ongoing and planned experiments</span></a></p>
+<p class="statusline"><span class="chip s-interim"><span lang="zh">中期：NuminaMath 上的并行 RL 还在算</span><span lang="en">Interim: parallel RL on NuminaMath still running</span></span><span lang="zh">数字读到 12-07 21:35 PST</span><span lang="en">Numbers read 12-07 21:35 PST</span> · <a href="#c-plan"><span lang="zh">进行中和计划中的实验</span><span lang="en">ongoing and planned experiments</span></a></p>
 <div class="n-body">
 <section id="c-summary" aria-labelledby="c-summary-h">
 <h2 id="c-summary-h"><span lang="zh">11-24 – 12-01：RL update 的组合，和并行 RL</span><span lang="en">11-24 – 12-01: composing RL updates, and parallel RL</span></h2>
@@ -6777,7 +6810,7 @@ details.live-group[open] > summary { margin-bottom: 6px; }
     l.appendChild(a); return l;
   }
   function build() {
-    ['pane-n1202', 'pane-n1124', 'pane-n1118'].forEach(function (pid) {
+    ['pane-ideas', 'pane-n1202', 'pane-n1124', 'pane-n1118'].forEach(function (pid) {
       var pane = document.getElementById(pid);
       if (!pane || pane.querySelector('nav.side-toc')) return;
       var main = document.createElement('div'); main.className = 'pane-main';
