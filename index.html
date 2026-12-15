@@ -616,7 +616,7 @@ table.idealist td:nth-child(3) { white-space: nowrap; }
 </div>
 <!-- della:begin -->
 <div class="tabpane" id="pane-della" role="tabpanel" aria-labelledby="tab-della" style="grid-area: main; min-width: 0">
-<p class="statusline"><span class="chip s-interim"><span lang="zh">实验进行中</span><span lang="en">Running</span></span><span lang="zh">Princeton della，64 张 H100。更新于 2026-12-15 02:55 EST。数字是中间结果，会变。</span><span lang="en">Princeton della, 64 H100s. Updated 2026-12-15 02:55 EST. Interim numbers; they will change.</span></p>
+<p class="statusline"><span class="chip s-interim"><span lang="zh">实验进行中</span><span lang="en">Running</span></span><span lang="zh">Princeton della，64 张 H100。更新于 2026-12-15 05:44 EST。数字是中间结果，会变。</span><span lang="en">Princeton della, 64 H100s. Updated 2026-12-15 05:44 EST. Interim numbers; they will change.</span></p>
 <div class="n-body">
 <section id="della-a" aria-labelledby="della-a-h">
 <h2 id="della-a-h"><span lang="zh">实验 A：Base 和后训练 0.6B 上，real 对 linear，各 4 个 seed</span><span lang="en">Experiment A: real vs linear on Base and post-trained 0.6B, 4 seeds each</span></h2>
@@ -624,22 +624,22 @@ table.idealist td:nth-child(3) { white-space: nowrap; }
 <p class="f-what" lang="en">REINFORCE Zero on Qwen3-0.6B-Base (plain prompt) and Qwen3-0.6B (chat, thinking off), 128 responses per update, AdamW 1e-6, the 1,000-update schedule. 4 H100s per run. Base runs to update 500 first; post-trained to 300 (a pause: state is kept and the run can continue). Every 50 updates, 128 MATH-500 problems × 4 samples at T=0.6 and T=1. Question: is linear .02–.05 below real on Base, and later to take off; and nearly equal on post-trained?</p>
 <table class="idealist"><thead><tr><th><span lang="zh">模型</span><span lang="en">Model</span></th><th>arm</th><th>seed</th><th><span lang="zh">步数</span><span lang="en">Updates</span></th><th><span lang="zh">训练 reward（近 10 步）</span><span lang="en">Train reward (last 10)</span></th><th><span lang="zh">回答长度</span><span lang="en">Length</span></th><th><span lang="zh">秒/步</span><span lang="en">s / update</span></th><th><span lang="zh">最新评测 T=.6 / T=1</span><span lang="en">Latest eval T=.6 / T=1</span></th></tr></thead>
 <tbody>
-<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>real</td><td>s0</td><td>155 / 500</td><td>0.036</td><td>726</td><td>73</td><td>0: 0.369 / 0.188</td></tr>
-<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>real</td><td>s1</td><td>86 / 500</td><td>0.114</td><td>1064</td><td>137</td><td>0: 0.354 / 0.172</td></tr>
-<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>real</td><td>s2</td><td>81 / 500</td><td>0.073</td><td>1061</td><td>139</td><td>0: 0.359 / 0.182</td></tr>
-<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>real</td><td>s3</td><td>92 / 500</td><td>0.070</td><td>704</td><td>60</td><td>0: 0.348 / 0.184</td></tr>
-<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>linear</td><td>s0</td><td>116 / 500</td><td>0.095</td><td>533</td><td>82</td><td>0: 0.355 / –</td></tr>
-<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>linear</td><td>s1</td><td>63 / 500</td><td>0.059</td><td>770</td><td>128</td><td>–</td></tr>
-<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>linear</td><td>s2</td><td>66 / 500</td><td>0.066</td><td>754</td><td>128</td><td>0: 0.346 / –</td></tr>
-<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>linear</td><td>s3</td><td>80 / 500</td><td>0.066</td><td>516</td><td>83</td><td>–</td></tr>
-<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>real</td><td>s0</td><td>86 / 300</td><td>0.232</td><td>1930</td><td>204</td><td>0: 0.549 / 0.496</td></tr>
-<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>real</td><td>s1</td><td>63 / 300</td><td>0.237</td><td>2151</td><td>260</td><td>0: 0.572 / 0.500</td></tr>
-<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>real</td><td>s2</td><td>68 / 300</td><td>0.216</td><td>1924</td><td>220</td><td>0: 0.553 / 0.514</td></tr>
-<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>real</td><td>s3</td><td>85 / 300</td><td>0.195</td><td>1555</td><td>124</td><td>0: 0.566 / 0.518</td></tr>
-<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>linear</td><td>s0</td><td>54 / 300</td><td>0.167</td><td>1419</td><td>215</td><td>0: 0.564 / 0.516</td></tr>
-<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>linear</td><td>s1</td><td>44 / 300</td><td>0.170</td><td>1436</td><td>203</td><td>0: 0.543 / 0.488</td></tr>
-<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>linear</td><td>s2</td><td>47 / 300</td><td>0.176</td><td>1285</td><td>190</td><td>0: 0.553 / 0.500</td></tr>
-<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>linear</td><td>s3</td><td>51 / 300</td><td>0.177</td><td>1301</td><td>170</td><td>0: 0.576 / 0.506</td></tr>
+<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>real</td><td>s0</td><td>290 / 500</td><td>0.119</td><td>930</td><td>116</td><td>0: 0.369 / 0.188</td></tr>
+<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>real</td><td>s1</td><td>167 / 500</td><td>0.134</td><td>1062</td><td>154</td><td>0: 0.354 / 0.172</td></tr>
+<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>real</td><td>s2</td><td>183 / 500</td><td>0.138</td><td>703</td><td>67</td><td>0: 0.359 / 0.182</td></tr>
+<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>real</td><td>s3</td><td>160 / 500</td><td>0.145</td><td>1548</td><td>289</td><td>0: 0.348 / 0.184</td></tr>
+<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>linear</td><td>s0</td><td>219 / 500</td><td>0.105</td><td>453</td><td>85</td><td>0: 0.355 / –</td></tr>
+<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>linear</td><td>s1</td><td>133 / 500</td><td>0.098</td><td>836</td><td>162</td><td>–</td></tr>
+<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>linear</td><td>s2</td><td>114 / 500</td><td>0.092</td><td>1028</td><td>295</td><td>0: 0.346 / –</td></tr>
+<tr><td><span lang="zh">Base</span><span lang="en">Base</span></td><td>linear</td><td>s3</td><td>223 / 500</td><td>0.095</td><td>446</td><td>70</td><td>–</td></tr>
+<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>real</td><td>s0</td><td>110 / 300</td><td>0.277</td><td>2965</td><td>448</td><td>0: 0.549 / 0.496</td></tr>
+<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>real</td><td>s1</td><td>85 / 300</td><td>0.259</td><td>3509</td><td>520</td><td>0: 0.572 / 0.500</td></tr>
+<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>real</td><td>s2</td><td>95 / 300</td><td>0.272</td><td>3097</td><td>507</td><td>0: 0.553 / 0.514</td></tr>
+<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>real</td><td>s3</td><td>114 / 300</td><td>0.287</td><td>2781</td><td>409</td><td>0: 0.566 / 0.518</td></tr>
+<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>linear</td><td>s0</td><td>76 / 300</td><td>0.191</td><td>2014</td><td>509</td><td>0: 0.564 / 0.516</td></tr>
+<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>linear</td><td>s1</td><td>75 / 300</td><td>0.205</td><td>1849</td><td>414</td><td>0: 0.543 / 0.488</td></tr>
+<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>linear</td><td>s2</td><td>68 / 300</td><td>0.226</td><td>2243</td><td>627</td><td>0: 0.553 / 0.500</td></tr>
+<tr><td><span lang="zh">后训练</span><span lang="en">post-trained</span></td><td>linear</td><td>s3</td><td>86 / 300</td><td>0.228</td><td>1840</td><td>407</td><td>0: 0.576 / 0.506</td></tr>
 </tbody></table>
 <h3><span lang="zh">第 0 步对照：della 和 GB200 用同样的随机数</span><span lang="en">Update-0 check: della against GB200 on the same keys</span></h3>
 <p class="f-what"><span lang="zh">seed 0 和 1 与 GB200 的两组共用采样 key，所以第 0 步的评测应该逐行相同。相同就说明采样、prompt 和评分在 della 上和 Iris 一致。</span><span lang="en">Seeds 0 and 1 share sampling keys with the two GB200 sets, so update-0 evals should match row for row. A match means sampling, prompt and grading on della reproduce Iris.</span></p>
@@ -670,7 +670,7 @@ table.idealist td:nth-child(3) { white-space: nowrap; }
 <table class="idealist"><thead><tr><th><span lang="zh">编号</span><span lang="en">Id</span></th><th><span lang="zh">想法</span><span lang="en">Idea</span></th><th><span lang="zh">来源</span><span lang="en">Source</span></th><th><span lang="zh">状态</span><span lang="en">Status</span></th></tr></thead>
 <tbody>
 <!-- della-idea:begin -->
-<tr><td class="il-id"><a href="#della-a">A</a></td><td><span lang="zh">Base 上 linear 比 real 差、起飞晚；后训练上两者一样（4 个 seed 的复现，della）</span><span lang="en">Linear trails real and takes off later on Base, and matches it on post-trained (4-seed replication on della)</span></td><td><span lang="zh">Astra 的计划，12-14</span><span lang="en">Astra's plan, 12-14</span></td><td><span class="chip s-interim"><span lang="zh">进行中</span><span lang="en">running</span></span> <span lang="zh">16 个 run 在 della 上训练，共 1237 步；第 0 步和 GB200 逐行一致</span><span lang="en">16 runs training on della, 1237 updates so far; update 0 matches GB200 row for row</span></td></tr>
+<tr><td class="il-id"><a href="#della-a">A</a></td><td><span lang="zh">Base 上 linear 比 real 差、起飞晚；后训练上两者一样（4 个 seed 的复现，della）</span><span lang="en">Linear trails real and takes off later on Base, and matches it on post-trained (4-seed replication on della)</span></td><td><span lang="zh">Astra 的计划，12-14</span><span lang="en">Astra's plan, 12-14</span></td><td><span class="chip s-interim"><span lang="zh">进行中</span><span lang="en">running</span></span> <span lang="zh">16 个 run 在 della 上训练，共 2198 步；第 0 步和 GB200 逐行一致</span><span lang="en">16 runs training on della, 2198 updates so far; update 0 matches GB200 row for row</span></td></tr>
 <!-- della-idea:end -->
 <tr><td class="il-id"><a href="#e11">E11</a></td><td><span lang="zh">行为编辑：在 linear 空间里调 effort / CoT 两个 update 的系数，直接控制行为</span><span lang="en">Behavioural editing: tune the coefficients of effort / CoT updates in linear space to control behaviour</span></td><td><span lang="zh">12-02 组会第 12 条</span><span lang="en">12-02 meeting, point 12</span></td><td><span class="chip s-weak"><span lang="zh">已批准</span><span lang="en">approved</span></span> <span lang="zh">effort 对（P26）和 CoT 对（P33）已批准，提交前暂停</span><span lang="en">effort pair (P26) and CoT pair (P33) approved; paused before submission</span></td></tr>
 <tr><td class="il-id"><a href="#e1">E1</a></td><td><span lang="zh">real 比 linear 多出的 <span class="tex" data-tex="\Delta">Δ</span> − δ 只改行为、不涨分</span><span lang="en">Real's extra <span class="tex" data-tex="\Delta">Δ</span> − δ changes behaviour, not accuracy</span></td><td><span lang="zh">12-02 组会第 8 条</span><span lang="en">12-02 meeting, point 8</span></td><td><span class="chip s-interim"><span lang="zh">进行中</span><span lang="en">running</span></span> <span lang="zh">P22，评测已提交，部分结果已落盘</span><span lang="en">P22; evaluations submitted, partly in</span></td></tr>
